@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>BraidDB.Cli</AssemblyName>
+    <RootNamespace>BraidDB.Cli</RootNamespace>
+    <Description>Command-line tooling for BraidDB (command: braid).</Description>
+    <PackageId>BraidDB.Cli</PackageId>
+    <VersionPrefix>1.0.0</VersionPrefix>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>braid</ToolCommandName>
+    <IsPackable>true</IsPackable>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="BraidDB.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\BraidDB\BraidDB.csproj" />
+    <ProjectReference Include="..\BraidDB.Query\BraidDB.Query.csproj" />
+    <ProjectReference Include="..\BraidDB.Legacy.SliccDb\BraidDB.Legacy.SliccDb.csproj" />
+    <PackageReference Include="System.CommandLine" />
+    <PackageReference Include="Microsoft.CodeAnalysis.PublicApiAnalyzers" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AdditionalFiles Include="PublicAPI.Shipped.txt" />
+    <AdditionalFiles Include="PublicAPI.Unshipped.txt" />
+  </ItemGroup>
+
+</Project>

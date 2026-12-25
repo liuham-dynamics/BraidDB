@@ -1,0 +1,13 @@
+{
+  "fixture": "corrupt-truncated.sliccdb",
+  "format": "legacy-sliccdb",
+  "status": "invalid",
+  "issues": [
+    {
+      "severity": "error",
+      "code": "InvalidLegacyFormat",
+      "entity": "file",
+      "message": "Input is truncated/corrupt SliccDB MessagePack; fail closed and do not write output."
+    }
+  ]
+}

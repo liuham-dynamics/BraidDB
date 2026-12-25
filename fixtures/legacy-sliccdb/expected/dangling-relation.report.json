@@ -1,0 +1,36 @@
+{
+  "fixture": "dangling-relation.sliccdb",
+  "format": "legacy-sliccdb",
+  "status": "blocked",
+  "counts": {
+    "nodes": 1,
+    "relations": 2,
+    "schemas": 0
+  },
+  "issues": [
+    {
+      "severity": "error",
+      "code": "DanglingRelationship",
+      "entity": "relation:BROKEN:aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa-\u003Ebbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb",
+      "message": "Target node legacy hash \u0027bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb\u0027 does not exist."
+    }
+  ],
+  "mappingPreview": {
+    "nodeTypes": [
+      {
+        "type": "Person",
+        "count": 1
+      }
+    ],
+    "relationshipTypes": [
+      {
+        "type": "BROKEN",
+        "count": 1
+      },
+      {
+        "type": "SELF",
+        "count": 1
+      }
+    ]
+  }
+}

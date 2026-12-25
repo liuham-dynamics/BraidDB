@@ -1,0 +1,3 @@
+<Project>
+  <!-- Intentionally isolates this standalone/legacy subtree from the root BraidDB build policy. -->
+</Project>

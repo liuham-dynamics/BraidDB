@@ -1,0 +1,13 @@
+{
+  "fixture": "corrupt-garbage.sliccdb",
+  "format": "legacy-sliccdb",
+  "status": "invalid",
+  "issues": [
+    {
+      "severity": "error",
+      "code": "InvalidLegacyFormat",
+      "entity": "file",
+      "message": "Input is not a readable SliccDB MessagePack snapshot; no output file may be written."
+    }
+  ]
+}

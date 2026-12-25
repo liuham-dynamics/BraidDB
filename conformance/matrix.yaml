@@ -1,0 +1,332 @@
+version: 1
+surface: BraidDB.Query (Cypher-compatible, GQL-aligned subset) + POCO core
+trail_deviation: "Variable-length expansion defaults to TRAIL (edge-unique), not GQL WALK; WALK must be selected explicitly."
+rows:
+  - id: STD-GQL-000
+    feature: "GQL-aligned Cypher-compatible optional text surface, not full GQL"
+    decision: Align
+    milestone: v1.0
+    poco: core semantic reference
+    text: L1-L3 subset
+    deviations: "Not GQL-compliant; no certification claimed."
+    tests: [QueryTextTests.SyntaxAndUnsupportedFeaturesFailDeterministically, ConformanceMatrixTests.MatrixCoversEveryStandardRowWithEvidence]
+  - id: STD-GQL-001
+    feature: "Named parameters bound as values, never interpolated"
+    decision: Adopt
+    milestone: v1.0
+    poco: lambda predicates
+    text: "$name parameters"
+    deviations: "Values are CLR converted through GraphValue rules."
+    tests: [QueryTextTests.MatchWhereReturnParametersAndOrderingWork, QueryTextTests.DataModificationTransactionsConstraintsAndReadOnlyRejectionWork]
+  - id: STD-GQL-002
+    feature: "Path default deviation TRAIL vs GQL WALK"
+    decision: Adopt
+    milestone: v1.0
+    poco: "PathMode.Trail default, PathMode.Walk explicit"
+    text: "TRAIL default, WALK explicit; documented deviation"
+    deviations: "Default TRAIL deviation from GQL WALK; WALK selectable explicitly; intentional and tested."
+    tests: [QueryTextTests.QuantifiersModesShortestPrefixesAndPathFunctionsWork, QueryTests.MultiHopPathsTrailWalkAndLimits]
+  - id: STD-GQL-003
+    feature: "Null and three-valued logic, IN/list membership"
+    decision: Adopt
+    milestone: v1.0
+    poco: nullable predicates and expression translator
+    text: "null, IS NULL, 3VL AND/OR/NOT, IN"
+    deviations: "null = null is UNKNOWN; absent properties read as null."
+    tests: [QueryTextTests.ThreeValuedLogicFunctionsListsCaseAndNullOrderingWork, QueryTests.ExpressionTranslatorSupportsDocumentedPredicateForms]
+  - id: STD-GQL-01
+    feature: "Property graph elements, labels, properties, multigraph"
+    decision: Adopt
+    milestone: v1.0
+    poco: GraphNode/Relationship model and sessions
+    text: patterns and DML
+    deviations: "None."
+    tests: [QueryTextTests.MatchWhereReturnParametersAndOrderingWork, QueryTextTests.DataModificationTransactionsConstraintsAndReadOnlyRejectionWork]
+  - id: STD-GQL-02
+    feature: "Scalar/temporal/list values and null"
+    decision: Adopt
+    milestone: v1.0
+    poco: CLR mapped values and GraphValue
+    text: literals, parameters, scalar/list functions
+    deviations: "Decimal/UUID/bytes are documented extension scalars."
+    tests: [QueryTextTests.ThreeValuedLogicFunctionsListsCaseAndNullOrderingWork, ValueTests.EveryKindRoundTripsThroughCodec]
+  - id: STD-GQL-03
+    feature: "MATCH, element patterns, directions, property maps, inline WHERE"
+    decision: Adopt
+    milestone: v1.0
+    poco: From/Where/Out/In/Both
+    text: MATCH/WHERE
+    deviations: "None."
+    tests: [QueryTextTests.MatchWhereReturnParametersAndOrderingWork, QueryTextTests.OptionalMatchOptionalBlockEdgesAndMultiHopWork, QueryTests.TraversalUsesAdjacencyDirectionsMultiplicityAndEdgeFilters]
+  - id: STD-GQL-04
+    feature: "OPTIONAL MATCH and OPTIONAL { MATCH }"
+    decision: Adopt
+    milestone: v1.0
+    poco: OptionalOut/OptionalIn/OptionalBoth one hop
+    text: OPTIONAL MATCH and OPTIONAL { MATCH }
+    deviations: "Optional-edge shorthand deferred to v1.x."
+    tests: [QueryTextTests.OptionalMatchOptionalBlockEdgesAndMultiHopWork, QueryTests.OptionalHopsPreserveLeftRowAndMustBeLast]
+  - id: STD-GQL-05
+    feature: "Label conjunction and disjunction"
+    decision: Adopt
+    milestone: v1.0
+    poco: declared labels/attributes
+    text: ":A:B and :A|B"
+    deviations: "Label negation ! and wildcard % deferred to v1.x."
+    tests: [QueryTextTests.DataModificationTransactionsConstraintsAndReadOnlyRejectionWork, QueryTextTests.PocoAndTextSurfacesShareSemanticsAndExplainUsesIndexes]
+  - id: STD-GQL-06
+    feature: "Pattern WHERE/FILTER and predicates"
+    decision: Adopt
+    milestone: v1.0
+    poco: lambda predicates
+    text: WHERE and FILTER
+    deviations: "Only documented scalar/operator set; unsupported expressions fail deterministically."
+    tests: [QueryTextTests.ThreeValuedLogicFunctionsListsCaseAndNullOrderingWork, QueryTests.ExpressionTranslatorSupportsDocumentedPredicateForms, QueryTests.UnsupportedExpressionsThrowTranslationExceptionWithPathBeforeExecution]
+  - id: STD-GQL-07
+    feature: "Path patterns, path variables and path functions"
+    decision: Adopt
+    milestone: v1.0
+    poco: GraphPath and PathsAsync/ShortestPathAsync
+    text: path variables, path_length, vertices, edges, length
+    deviations: "None."
+    tests: [QueryTextTests.TraversalOptionalAggregateAndPathQueriesWork, QueryTextTests.QuantifiersModesShortestPrefixesAndPathFunctionsWork, QueryTests.MultiHopPathsTrailWalkAndLimits]
+  - id: STD-GQL-08
+    feature: "Path modes TRAIL default and WALK"
+    decision: Adopt
+    milestone: v1.0
+    poco: PathMode.Trail/Walk
+    text: "TRAIL/WALK in clause or relationship bracket; TRAIL defaults"
+    deviations: "Default TRAIL deviation; SIMPLE/ACYCLIC deferred."
+    tests: [QueryTextTests.QuantifiersModesShortestPrefixesAndPathFunctionsWork, QueryTests.MultiHopPathsTrailWalkAndLimits]
+  - id: STD-GQL-09
+    feature: "Bounded quantifiers and shortest-prefixed unbounded forms"
+    decision: Adopt
+    milestone: v1.0
+    poco: Out(minHops,maxHops) and shortest paths
+    text: "{n}, {n,m}, {m,}, * and + with shortest prefix"
+    deviations: "Unbounded quantifiers require ANY SHORTEST/ALL SHORTEST prefix; remaining unbounded forms deferred."
+    tests: [QueryTextTests.QuantifiersModesShortestPrefixesAndPathFunctionsWork, QueryTextTests.QueryLimitsCancellationTimeoutAndParserDiagnosticsWork, QueryTests.MultiHopPathsTrailWalkAndLimits]
+  - id: STD-GQL-10
+    feature: "ANY SHORTEST and ALL SHORTEST unweighted capped searches"
+    decision: Adopt
+    milestone: v1.0
+    poco: ShortestPathKind.Any/All
+    text: ANY SHORTEST and ALL SHORTEST
+    deviations: "Counted/SHORTEST k/ANY k/ALL variants deferred."
+    tests: [QueryTextTests.QuantifiersModesShortestPrefixesAndPathFunctionsWork, QueryTests.ShortestPathsAreDeterministicBoundedAndSupportAnyAndAll]
+  - id: STD-GQL-11
+    feature: "Match modes REPEATABLE/DIFFERENT and KEEP"
+    decision: Defer
+    milestone: v1.x
+    poco: not implemented
+    text: not implemented
+    deviations: "Deferred to v1.x."
+    tests: []
+  - id: STD-GQL-12
+    feature: "RETURN, DISTINCT, GROUP BY, ORDER BY, OFFSET/SKIP, LIMIT, *"
+    decision: Adopt
+    milestone: v1.0
+    poco: Select/Distinct/OrderBy/Skip/Take
+    text: full RETURN forms plus GROUP BY
+    deviations: "Typed POCO GroupBy remains v1.x."
+    tests: [QueryTextTests.ThreeValuedLogicFunctionsListsCaseAndNullOrderingWork, QueryTextTests.AggregatesGroupingDistinctCollectAndEmptyGroupsWork, QueryTests.ProjectionDistinctOrderingPagingAndTerminalsWorkInTheEngine]
+  - id: STD-GQL-13
+    feature: "LET and FOR"
+    decision: Defer
+    milestone: v1.x
+    poco: Select/parameters cover core needs
+    text: not implemented
+    deviations: "Deferred to v1.x."
+    tests: []
+  - id: STD-GQL-14
+    feature: "NEXT, UNION/INTERSECT/EXCEPT and set quantifiers"
+    decision: Defer
+    milestone: v1.x
+    poco: query composition only
+    text: not implemented
+    deviations: "Deferred to v1.x/v2.0."
+    tests: []
+  - id: STD-GQL-15
+    feature: "INSERT/CREATE nodes and relationships"
+    decision: Adopt
+    milestone: v1.0
+    poco: AddAsync/AddRangeAsync/RelateAsync
+    text: INSERT and CREATE alias
+    deviations: "CREATE is a v1.0 compatibility alias for INSERT."
+    tests: [QueryTextTests.DataModificationTransactionsConstraintsAndReadOnlyRejectionWork, StoreSessionTests.CrudRoundTripHandlesOwnWritesIsolationAndVersions]
+  - id: STD-GQL-16
+    feature: "SET and REMOVE properties and labels"
+    decision: Adopt
+    milestone: v1.0
+    poco: UpdateAsync/AddLabelAsync/RemoveLabelAsync
+    text: SET and REMOVE
+    deviations: "SET label supports one label per item."
+    tests: [QueryTextTests.DataModificationTransactionsConstraintsAndReadOnlyRejectionWork]
+  - id: STD-GQL-17
+    feature: "DELETE, DETACH DELETE, NODETACH DELETE"
+    decision: Adopt
+    milestone: v1.0
+    poco: DeleteAsync Restrict/Detach
+    text: DELETE, DETACH DELETE, NODETACH DELETE
+    deviations: "DELETE defaults to NODETACH/restrict semantics."
+    tests: [QueryTextTests.DataModificationTransactionsConstraintsAndReadOnlyRejectionWork, StoreSessionTests.RestrictAndDetachDeleteSemanticsAndMissingKeyIdempotency]
+  - id: STD-GQL-18
+    feature: "MERGE"
+    decision: Defer
+    milestone: v1.x
+    poco: UpsertAsync v1.x
+    text: not implemented; deterministic syntax rejection
+    deviations: "Deferred and rejected in v1.0."
+    tests: [QueryTextTests.SyntaxAndUnsupportedFeaturesFailDeterministically]
+  - id: STD-GQL-19
+    feature: "Transaction model via API sessions; no text START/COMMIT/ROLLBACK"
+    decision: Adopt
+    milestone: v1.0
+    poco: BeginReadAsync/BeginWriteAsync/CommitAsync/RollbackAsync
+    text: runs inside supplied session or auto-commit statement
+    deviations: "Text transaction-control statements are not supported in v1.0."
+    tests: [QueryTextTests.DataModificationTransactionsConstraintsAndReadOnlyRejectionWork, QueryTextTests.QueryLimitsCancellationTimeoutAndParserDiagnosticsWork]
+  - id: STD-GQL-20
+    feature: "Graph types via POCO model Open/Closed schema modes"
+    decision: Align
+    milestone: v1.0
+    poco: GraphModelBuilder and SchemaMode
+    text: model-driven labels/types/constraints; DDL deferred
+    deviations: "Full GQL DDL/catalog deferred."
+    tests: [QueryTextTests.QueryLimitsCancellationTimeoutAndParserDiagnosticsWork, ModelCatalogTests.CompatibilityMatrix]
+  - id: STD-GQL-21
+    feature: "Catalog/schema paths, USE, named graphs, security model"
+    decision: Out
+    milestone: out of scope
+    poco: one logical graph per file
+    text: not supported
+    deviations: "Embedded core has one logical graph per database."
+    tests: []
+  - id: STD-GQL-22
+    feature: "CALL procedures and YIELD"
+    decision: Defer
+    milestone: v1.x/v2.0
+    poco: C# API composition
+    text: not implemented
+    deviations: "Deferred."
+    tests: [QueryTextTests.SyntaxAndUnsupportedFeaturesFailDeterministically]
+  - id: STD-GQL-23
+    feature: "Standard scalar functions and aggregates common core"
+    decision: Adopt
+    milestone: v1.0
+    poco: expression translator
+    text: documented scalar/string/list/aggregate subset
+    deviations: "Full standard library incremental; unsupported functions throw UnsupportedFeatureException."
+    tests: [QueryTextTests.ThreeValuedLogicFunctionsListsCaseAndNullOrderingWork, QueryTextTests.AggregatesGroupingDistinctCollectAndEmptyGroupsWork]
+  - id: STD-GQL-24
+    feature: "Null ordering, CASE, coalesce, nullif, list access"
+    decision: Adopt
+    milestone: v1.0
+    poco: expression translator
+    text: CASE, coalesce, nullIf, indexing
+    deviations: "Map-valued property storage remains unsupported in core."
+    tests: [QueryTextTests.ThreeValuedLogicFunctionsListsCaseAndNullOrderingWork]
+  - id: STD-GQL-010
+    feature: "Machine-readable conformance matrix and CI traceability"
+    decision: Adopt
+    milestone: v1.0
+    poco: repository evidence
+    text: conformance/matrix.yaml
+    deviations: "Local test enforces traceability; remote CI pending public repo authorization."
+    tests: [ConformanceMatrixTests.MatrixCoversEveryStandardRowWithEvidence, ConformanceMatrixTests.ReadmeUsesPermittedWordingOnly]
+  - id: STD-GQL-011
+    feature: "Required shared semantic, negative and TCK-derived tests"
+    decision: Adopt
+    milestone: v1.0
+    poco: QueryTests and shared tests
+    text: QueryTextTests, TckDerivedTests
+    deviations: "TCK-derived subset adapted; unsupported cases documented."
+    tests: [QueryTextTests.PocoAndTextSurfacesShareSemanticsAndExplainUsesIndexes, TckDerivedTests.AdaptedTckScenariosAgreeAcrossPocoAndText, QueryTextTests.SyntaxAndUnsupportedFeaturesFailDeterministically]
+  - id: STD-GQL-012
+    feature: "Permitted conformance wording and claims review"
+    decision: Adopt
+    milestone: v1.0
+    poco: README/report wording review
+    text: conformance/report.md
+    deviations: "Only Cypher-compatible, GQL-aligned subset wording permitted."
+    tests: [ConformanceMatrixTests.ReadmeUsesPermittedWordingOnly]
+  - id: STD-PGQ-01
+    feature: "CREATE PROPERTY GRAPH relational DDL over tables"
+    decision: Align
+    milestone: v1.x/v2.0
+    poco: GraphModelBuilder is native definition; SQL export adapter deferred
+    text: not implemented
+    deviations: "No relational tables; concept alignment only."
+    tests: [ConformanceMatrixTests.MatrixCoversEveryStandardRowWithEvidence]
+  - id: STD-PGQ-02
+    feature: "GRAPH_TABLE inside SQL SELECT/joins/views"
+    decision: Defer
+    milestone: v2.0 optional
+    poco: no SQL engine
+    text: not implemented
+    deviations: "Optional SQL adapter deferred."
+    tests: []
+  - id: STD-PGQ-03
+    feature: "Shared graph pattern matching semantics"
+    decision: Adopt
+    milestone: v1.0
+    poco: fluent pattern traversal and predicates
+    text: shared pattern matcher subset
+    deviations: "Same shared GPM subset as GQL rows."
+    tests: [QueryTextTests.PocoAndTextSurfacesShareSemanticsAndExplainUsesIndexes, QueryTextTests.OptionalMatchOptionalBlockEdgesAndMultiHopWork, QueryTextTests.QuantifiersModesShortestPrefixesAndPathFunctionsWork]
+  - id: STD-PGQ-04
+    feature: "COLUMNS projection in graph table"
+    decision: Align
+    milestone: v1.0
+    poco: Select projections
+    text: RETURN and GraphRow projections
+    deviations: "SQL COLUMNS syntax deferred to optional SQL adapter."
+    tests: [QueryTextTests.ThreeValuedLogicFunctionsListsCaseAndNullOrderingWork, QueryTests.ProjectionDistinctOrderingPagingAndTerminalsWorkInTheEngine]
+  - id: STD-PGQ-05
+    feature: "SQL joins, aggregates, views, prepared statements integration"
+    decision: Defer
+    milestone: v2.0 optional
+    poco: not in core
+    text: not in core
+    deviations: "Belongs to optional SQL adapter."
+    tests: []
+  - id: STD-PGQ-06
+    feature: "Read-only nature of SQL/PGQ queries"
+    decision: Adopt
+    milestone: v1.0
+    poco: read sessions and read-only database open
+    text: write statement rejection on read-only sessions/databases
+    deviations: "All writes require write sessions."
+    tests: [QueryTextTests.DataModificationTransactionsConstraintsAndReadOnlyRejectionWork]
+  - id: STD-PGQ-07
+    feature: "ANY SHORTEST and path functions element_id/path_length/vertices/edges"
+    decision: Adopt
+    milestone: v1.0
+    poco: ShortestPathAsync and GraphPath
+    text: ANY SHORTEST, path_length, vertices, edges, length, id/element_id
+    deviations: "Element ids are opaque string internal ids."
+    tests: [QueryTextTests.QuantifiersModesShortestPrefixesAndPathFunctionsWork, QueryTextTests.ThreeValuedLogicFunctionsListsCaseAndNullOrderingWork]
+  - id: STD-PGQ-08
+    feature: "Optional edges and optional matching"
+    decision: Align
+    milestone: v1.0/v1.x
+    poco: OptionalOut/In/Both
+    text: OPTIONAL MATCH and OPTIONAL { MATCH }; optional-edge shorthand deferred
+    deviations: "Optional-edge shorthand v1.x."
+    tests: [QueryTextTests.OptionalMatchOptionalBlockEdgesAndMultiHopWork, QueryTests.OptionalHopsPreserveLeftRowAndMustBeLast]
+  - id: STD-PGQ-09
+    feature: "Property graph views over relational tables and dynamic labels"
+    decision: Out
+    milestone: v2.0 optional
+    poco: native storage, not table derived
+    text: not supported
+    deviations: "Relational integration is adapter concern."
+    tests: []
+  - id: STD-PGQ-10
+    feature: "SQL/PGQ conformance claim"
+    decision: Not claimed
+    milestone: n/a
+    poco: no SQL/PGQ compliance claim
+    text: no SQL/PGQ compliance claim
+    deviations: "Shared GPM alignment only; no SQL/PGQ compliance claim."
+    tests: [ConformanceMatrixTests.ReadmeUsesPermittedWordingOnly]

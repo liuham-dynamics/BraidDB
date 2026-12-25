@@ -1,0 +1,32 @@
+{
+  "fixture": "minimal-valid.sliccdb",
+  "format": "legacy-sliccdb",
+  "status": "ready-with-warnings",
+  "counts": {
+    "nodes": 2,
+    "relations": 1,
+    "schemas": 0
+  },
+  "issues": [
+    {
+      "severity": "warning",
+      "code": "LegacyRelationLabels",
+      "entity": "relation:Likes:11111111-1111-1111-1111-111111111111-\u003E22222222-2222-2222-2222-222222222222",
+      "message": "Legacy relation labels [Close] will be preserved as legacyLabels; relationship label semantics are not part of the target model."
+    }
+  ],
+  "mappingPreview": {
+    "nodeTypes": [
+      {
+        "type": "Person",
+        "count": 2
+      }
+    ],
+    "relationshipTypes": [
+      {
+        "type": "Likes",
+        "count": 1
+      }
+    ]
+  }
+}

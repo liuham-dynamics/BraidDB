@@ -1,0 +1,78 @@
+{
+  "fixture": "rich-valid.sliccdb",
+  "format": "legacy-sliccdb",
+  "status": "ready-with-warnings",
+  "counts": {
+    "nodes": 4,
+    "relations": 5,
+    "schemas": 2
+  },
+  "issues": [
+    {
+      "severity": "warning",
+      "code": "LegacySchemaReview",
+      "entity": "schema:Employment",
+      "message": "Schema properties require explicit typed-mapping review (Role:System.String)."
+    },
+    {
+      "severity": "warning",
+      "code": "LegacySchemaReview",
+      "entity": "schema:Person",
+      "message": "Schema properties require explicit typed-mapping review (Name:System.String, Age:System.Double)."
+    },
+    {
+      "severity": "warning",
+      "code": "LegacyRelationLabels",
+      "entity": "relation:WORKS_AT:33333333-3333-3333-3333-333333333333-\u003E55555555-5555-5555-5555-555555555555",
+      "message": "Legacy relation labels [Employment] will be preserved as legacyLabels; relationship label semantics are not part of the target model."
+    },
+    {
+      "severity": "warning",
+      "code": "LegacyRelationLabels",
+      "entity": "relation:WORKS_AT:44444444-4444-4444-4444-444444444444-\u003E55555555-5555-5555-5555-555555555555",
+      "message": "Legacy relation labels [Employment] will be preserved as legacyLabels; relationship label semantics are not part of the target model."
+    },
+    {
+      "severity": "warning",
+      "code": "LegacyRelationLabels",
+      "entity": "relation:KNOWS:33333333-3333-3333-3333-333333333333-\u003E44444444-4444-4444-4444-444444444444:0",
+      "message": "Legacy relation labels [Friend] will be preserved as legacyLabels; relationship label semantics are not part of the target model."
+    },
+    {
+      "severity": "warning",
+      "code": "LegacyRelationLabels",
+      "entity": "relation:KNOWS:33333333-3333-3333-3333-333333333333-\u003E44444444-4444-4444-4444-444444444444:1",
+      "message": "Legacy relation labels [Colleague] will be preserved as legacyLabels; relationship label semantics are not part of the target model."
+    }
+  ],
+  "mappingPreview": {
+    "nodeTypes": [
+      {
+        "type": "Company",
+        "count": 1
+      },
+      {
+        "type": "Employee",
+        "count": 1
+      },
+      {
+        "type": "Person",
+        "count": 3
+      }
+    ],
+    "relationshipTypes": [
+      {
+        "type": "KNOWS",
+        "count": 2
+      },
+      {
+        "type": "MENTORS",
+        "count": 1
+      },
+      {
+        "type": "WORKS_AT",
+        "count": 2
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/BraidDB/BraidDB.csproj" />
+    <Project Path="src/BraidDB.Mapping.Generator/BraidDB.Mapping.Generator.csproj" />
+    <Project Path="src/BraidDB.Query/BraidDB.Query.csproj" />
+    <Project Path="src/BraidDB.Cli/BraidDB.Cli.csproj" />
+    <Project Path="src/BraidDB.Legacy.SliccDb/BraidDB.Legacy.SliccDb.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/BraidDB.Tests/BraidDB.Tests.csproj" />
+  </Folder>
+  <Folder Name="/bench/">
+    <Project Path="bench/BraidDB.Benchmarks/BraidDB.Benchmarks.csproj" />
+  </Folder>
+  <Folder Name="/samples/">
+    <Project Path="samples/BraidDB.Sample/BraidDB.Sample.csproj" />
+  </Folder>
+  <Folder Name="/studio/">
+    <Project Path="studio/BraidDB.Studio/BraidDB.Studio.csproj" />
+  </Folder>
+</Solution>

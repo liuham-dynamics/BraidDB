@@ -1,0 +1,68 @@
+{
+  "fixture": "edge-cases-warnings.sliccdb",
+  "format": "legacy-sliccdb",
+  "status": "ready-with-warnings",
+  "counts": {
+    "nodes": 3,
+    "relations": 1,
+    "schemas": 2
+  },
+  "issues": [
+    {
+      "severity": "warning",
+      "code": "UnmappedSchemaType",
+      "entity": "schema:Employment.Bonus",
+      "message": "Schema type \u0027Contoso.Money\u0027 cannot be resolved; property will remain untyped/absent until reviewed."
+    },
+    {
+      "severity": "warning",
+      "code": "LegacySchemaReview",
+      "entity": "schema:Employment",
+      "message": "Schema properties require explicit typed-mapping review (Role:System.String, Bonus:Contoso.Money)."
+    },
+    {
+      "severity": "warning",
+      "code": "LegacySchemaReview",
+      "entity": "schema:Person",
+      "message": "Schema properties require explicit typed-mapping review (Name:System.String, Age:System.Double)."
+    },
+    {
+      "severity": "warning",
+      "code": "NullPropertyValue",
+      "entity": "node:77777777-7777-7777-7777-777777777777.Age",
+      "message": "Legacy property \u0027Age\u0027 has a null value; it will be imported as an absent property."
+    },
+    {
+      "severity": "warning",
+      "code": "NullPropertyValue",
+      "entity": "relation:WORKS_AT:77777777-7777-7777-7777-777777777777-\u003E99999999-9999-9999-9999-999999999999.Role",
+      "message": "Legacy property \u0027Role\u0027 has a null value; it will be imported as an absent property."
+    },
+    {
+      "severity": "warning",
+      "code": "MissingSchemaProperty",
+      "entity": "node:88888888-8888-8888-8888-888888888888.Age",
+      "message": "Node labelled Person is missing schema property \u0027Age\u0027; the target model requires an explicit default/existence decision."
+    },
+    {
+      "severity": "warning",
+      "code": "LegacyRelationLabels",
+      "entity": "relation:WORKS_AT:77777777-7777-7777-7777-777777777777-\u003E99999999-9999-9999-9999-999999999999",
+      "message": "Legacy relation labels [Employment] will be preserved as legacyLabels; relationship label semantics are not part of the target model."
+    }
+  ],
+  "mappingPreview": {
+    "nodeTypes": [
+      {
+        "type": "Person",
+        "count": 3
+      }
+    ],
+    "relationshipTypes": [
+      {
+        "type": "WORKS_AT",
+        "count": 1
+      }
+    ]
+  }
+}

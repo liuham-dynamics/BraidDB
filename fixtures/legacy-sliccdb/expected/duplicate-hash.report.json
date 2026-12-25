@@ -1,0 +1,27 @@
+{
+  "fixture": "duplicate-hash.sliccdb",
+  "format": "legacy-sliccdb",
+  "status": "blocked",
+  "counts": {
+    "nodes": 2,
+    "relations": 0,
+    "schemas": 0
+  },
+  "issues": [
+    {
+      "severity": "error",
+      "code": "DuplicateLegacyHash",
+      "entity": "node:duplicate-hash-1",
+      "message": "2 nodes share legacy hash \u0027duplicate-hash-1\u0027; import requires explicit resolution."
+    }
+  ],
+  "mappingPreview": {
+    "nodeTypes": [
+      {
+        "type": "Person",
+        "count": 2
+      }
+    ],
+    "relationshipTypes": []
+  }
+}

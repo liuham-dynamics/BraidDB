@@ -1,0 +1,82 @@
+#nullable enable
+BraidDB.Query.BraidQueryExtensions
+BraidDB.Query.GraphRow
+BraidDB.Query.GraphRow.Columns.get -> System.Collections.Generic.IReadOnlyList<string!>!
+BraidDB.Query.GraphRow.ContainsKey(string! key) -> bool
+BraidDB.Query.GraphRow.Count.get -> int
+BraidDB.Query.GraphRow.Get<T>(string! column) -> T
+BraidDB.Query.GraphRow.GetEnumerator() -> System.Collections.Generic.IEnumerator<System.Collections.Generic.KeyValuePair<string!, object?>>!
+BraidDB.Query.GraphRow.GetValue(string! column) -> object?
+BraidDB.Query.GraphRow.Keys.get -> System.Collections.Generic.IEnumerable<string!>!
+BraidDB.Query.GraphRow.this[string! key].get -> object?
+BraidDB.Query.GraphRow.TryGetValue(string! column, out object? value) -> bool
+BraidDB.Query.GraphRow.Values.get -> System.Collections.Generic.IEnumerable<object?>!
+BraidDB.Query.QueryBindException
+BraidDB.Query.QueryBindException.QueryBindException(string! code, string! message) -> void
+BraidDB.Query.QueryExecutionOptions
+BraidDB.Query.QueryExecutionOptions.MaxAstDepth.get -> int
+BraidDB.Query.QueryExecutionOptions.MaxAstDepth.init -> void
+BraidDB.Query.QueryExecutionOptions.MaxExpansionDepth.get -> int
+BraidDB.Query.QueryExecutionOptions.MaxExpansionDepth.init -> void
+BraidDB.Query.QueryExecutionOptions.MaxIntermediateRows.get -> int
+BraidDB.Query.QueryExecutionOptions.MaxIntermediateRows.init -> void
+BraidDB.Query.QueryExecutionOptions.MaxPathResults.get -> int
+BraidDB.Query.QueryExecutionOptions.MaxPathResults.init -> void
+BraidDB.Query.QueryExecutionOptions.MaxPatterns.get -> int
+BraidDB.Query.QueryExecutionOptions.MaxPatterns.init -> void
+BraidDB.Query.QueryExecutionOptions.MaxQueryLength.get -> int
+BraidDB.Query.QueryExecutionOptions.MaxQueryLength.init -> void
+BraidDB.Query.QueryExecutionOptions.MaxRows.get -> int
+BraidDB.Query.QueryExecutionOptions.MaxRows.init -> void
+BraidDB.Query.QueryExecutionOptions.MaxTokens.get -> int
+BraidDB.Query.QueryExecutionOptions.MaxTokens.init -> void
+BraidDB.Query.QueryExecutionOptions.Parameters.get -> object?
+BraidDB.Query.QueryExecutionOptions.Parameters.init -> void
+BraidDB.Query.QueryExecutionOptions.QueryExecutionOptions() -> void
+BraidDB.Query.QueryExecutionOptions.Timeout.get -> System.TimeSpan?
+BraidDB.Query.QueryExecutionOptions.Timeout.init -> void
+BraidDB.Query.QueryNode
+BraidDB.Query.QueryNode.Id.get -> string!
+BraidDB.Query.QueryNode.Labels.get -> System.Collections.Generic.IReadOnlyList<string!>!
+BraidDB.Query.QueryNode.Properties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, object?>!
+BraidDB.Query.QueryPath
+BraidDB.Query.QueryPath.Length.get -> int
+BraidDB.Query.QueryPath.Nodes.get -> System.Collections.Generic.IReadOnlyList<BraidDB.Query.QueryNode!>!
+BraidDB.Query.QueryPath.Relationships.get -> System.Collections.Generic.IReadOnlyList<BraidDB.Query.QueryRelationship!>!
+BraidDB.Query.QueryRelationship
+BraidDB.Query.QueryRelationship.Id.get -> string!
+BraidDB.Query.QueryRelationship.Properties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, object?>!
+BraidDB.Query.QueryRelationship.SourceId.get -> string!
+BraidDB.Query.QueryRelationship.TargetId.get -> string!
+BraidDB.Query.QueryRelationship.Type.get -> string!
+BraidDB.Query.QueryResult
+BraidDB.Query.QueryResult.Columns.get -> System.Collections.Generic.IReadOnlyList<string!>!
+BraidDB.Query.QueryResult.DisposeAsync() -> System.Threading.Tasks.ValueTask
+BraidDB.Query.QueryResult.GetAsyncEnumerator(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerator<BraidDB.Query.GraphRow!>!
+BraidDB.Query.QueryResult.IsWrite.get -> bool
+BraidDB.Query.QueryResult.Rows.get -> System.Collections.Generic.IReadOnlyList<BraidDB.Query.GraphRow!>!
+BraidDB.Query.QueryResult.Summary.get -> BraidDB.Query.QuerySummary!
+BraidDB.Query.QuerySummary
+BraidDB.Query.QuerySummary.LabelsAdded.get -> long
+BraidDB.Query.QuerySummary.LabelsRemoved.get -> long
+BraidDB.Query.QuerySummary.NodesCreated.get -> long
+BraidDB.Query.QuerySummary.NodesDeleted.get -> long
+BraidDB.Query.QuerySummary.PropertiesRemoved.get -> long
+BraidDB.Query.QuerySummary.PropertiesSet.get -> long
+BraidDB.Query.QuerySummary.QuerySummary() -> void
+BraidDB.Query.QuerySummary.RelationshipsCreated.get -> long
+BraidDB.Query.QuerySummary.RelationshipsDeleted.get -> long
+BraidDB.Query.QuerySyntaxException
+BraidDB.Query.QuerySyntaxException.Position.get -> int
+BraidDB.Query.QuerySyntaxException.QuerySyntaxException(string! code, string! message, int position) -> void
+static BraidDB.Query.BraidQueryExtensions.ExplainQueryAsync(this BraidDB.BraidDatabase! database, string! query, BraidDB.Query.QueryExecutionOptions! options, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<BraidDB.ExplainPlan!>
+static BraidDB.Query.BraidQueryExtensions.ExplainQueryAsync(this BraidDB.BraidDatabase! database, string! query, object? parameters = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<BraidDB.ExplainPlan!>
+static BraidDB.Query.BraidQueryExtensions.QueryAsync(this BraidDB.BraidDatabase! database, string! query, BraidDB.Query.QueryExecutionOptions! options, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<BraidDB.Query.QueryResult!>
+static BraidDB.Query.BraidQueryExtensions.QueryAsync(this BraidDB.BraidDatabase! database, string! query, object? parameters, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<BraidDB.Query.QueryResult!>
+static BraidDB.Query.BraidQueryExtensions.QueryAsync(this BraidDB.BraidDatabase! database, string! query, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<BraidDB.Query.QueryResult!>
+static BraidDB.Query.BraidQueryExtensions.QueryAsync(this BraidDB.IReadSession! session, string! query, BraidDB.Query.QueryExecutionOptions! options, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<BraidDB.Query.QueryResult!>
+static BraidDB.Query.BraidQueryExtensions.QueryAsync(this BraidDB.IReadSession! session, string! query, object? parameters, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<BraidDB.Query.QueryResult!>
+static BraidDB.Query.BraidQueryExtensions.QueryAsync(this BraidDB.IReadSession! session, string! query, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<BraidDB.Query.QueryResult!>
+static BraidDB.Query.BraidQueryExtensions.QueryAsync<TResult>(this BraidDB.BraidDatabase! database, string! query, object? parameters = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<System.Collections.Generic.IReadOnlyList<TResult>!>
+static BraidDB.Query.BraidQueryExtensions.QueryAsync<TResult>(this BraidDB.BraidDatabase! database, string! query, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<System.Collections.Generic.IReadOnlyList<TResult>!>
+static BraidDB.Query.BraidQueryExtensions.QueryAsync<TResult>(this BraidDB.IReadSession! session, string! query, object? parameters = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<System.Collections.Generic.IReadOnlyList<TResult>!>

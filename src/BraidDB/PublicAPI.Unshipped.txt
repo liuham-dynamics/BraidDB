@@ -1,0 +1,455 @@
+#nullable enable
+BraidDB.BraidCryptoException
+BraidDB.BraidCryptoException.BraidCryptoException(string! code, string! message, System.Exception? innerException = null) -> void
+BraidDB.BraidCryptoException.BraidCryptoException(string! message) -> void
+BraidDB.BraidDatabase
+BraidDB.BraidDatabase.BackupAsync(string! destinationPath, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+BraidDB.BraidDatabase.BeginReadAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<BraidDB.IReadSession!>
+BraidDB.BraidDatabase.BeginWriteAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<BraidDB.IWriteSession!>
+BraidDB.BraidDatabase.CheckAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<BraidDB.DatabaseCheckReport!>
+BraidDB.BraidDatabase.CheckpointAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+BraidDB.BraidDatabase.DisposeAsync() -> System.Threading.Tasks.ValueTask
+BraidDB.BraidDatabase.ExplainShortestPathAsync<TNode, TEdge>(int maxHops = 16, BraidDB.ShortestPathKind kind = BraidDB.ShortestPathKind.Any, int maxResults = 64, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<BraidDB.ExplainPlan!>
+BraidDB.BraidDatabase.From<TNode>() -> BraidDB.GraphQuery<TNode!, object!>!
+BraidDB.BraidDatabase.GetAsync<TNode>(int key, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<TNode?>
+BraidDB.BraidDatabase.GetAsync<TNode>(long key, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<TNode?>
+BraidDB.BraidDatabase.GetAsync<TNode>(string! key, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<TNode?>
+BraidDB.BraidDatabase.GetAsync<TNode>(System.Guid key, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<TNode?>
+BraidDB.BraidDatabase.Model.get -> BraidDB.GraphModel?
+BraidDB.BraidDatabase.Options.get -> BraidDB.BraidOptions!
+BraidDB.BraidDatabase.RepairAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+BraidDB.BraidDatabase.ShortestPathAsync<TNode, TEdge>(int sourceKey, int targetKey, int maxHops = 16, BraidDB.ShortestPathKind kind = BraidDB.ShortestPathKind.Any, int maxResults = 64, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<BraidDB.ShortestPathResult<TNode!, TEdge!>!>
+BraidDB.BraidDatabase.ShortestPathAsync<TNode, TEdge>(long sourceKey, long targetKey, int maxHops = 16, BraidDB.ShortestPathKind kind = BraidDB.ShortestPathKind.Any, int maxResults = 64, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<BraidDB.ShortestPathResult<TNode!, TEdge!>!>
+BraidDB.BraidDatabase.ShortestPathAsync<TNode, TEdge>(string! sourceKey, string! targetKey, int maxHops = 16, BraidDB.ShortestPathKind kind = BraidDB.ShortestPathKind.Any, int maxResults = 64, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<BraidDB.ShortestPathResult<TNode!, TEdge!>!>
+BraidDB.BraidDatabase.ShortestPathAsync<TNode, TEdge>(System.Guid sourceKey, System.Guid targetKey, int maxHops = 16, BraidDB.ShortestPathKind kind = BraidDB.ShortestPathKind.Any, int maxResults = 64, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<BraidDB.ShortestPathResult<TNode!, TEdge!>!>
+BraidDB.BraidDatabase.VisibleVersion.get -> long
+BraidDB.BraidEncryptionOptions
+BraidDB.BraidEncryptionOptions.BraidEncryptionOptions() -> void
+BraidDB.BraidEncryptionOptions.KdfIterations.get -> int
+BraidDB.BraidEncryptionOptions.KdfIterations.init -> void
+BraidDB.BraidEncryptionOptions.Key.get -> byte[]?
+BraidDB.BraidEncryptionOptions.Key.init -> void
+BraidDB.BraidEncryptionOptions.KeyId.get -> string?
+BraidDB.BraidEncryptionOptions.KeyId.init -> void
+BraidDB.BraidEncryptionOptions.KeyProvider.get -> BraidDB.IBraidKeyProvider?
+BraidDB.BraidEncryptionOptions.KeyProvider.init -> void
+BraidDB.BraidEncryptionOptions.KeyVersion.get -> int
+BraidDB.BraidEncryptionOptions.KeyVersion.init -> void
+BraidDB.BraidEncryptionOptions.Passphrase.get -> string?
+BraidDB.BraidEncryptionOptions.Passphrase.init -> void
+BraidDB.BraidException
+BraidDB.BraidException.BraidException(string! code, string! message, System.Exception? innerException = null) -> void
+BraidDB.BraidException.Code.get -> string!
+BraidDB.BraidKey
+BraidDB.BraidKey.BraidKey(string! keyId, int version, System.ReadOnlyMemory<byte> material) -> void
+BraidDB.BraidKey.KeyId.get -> string!
+BraidDB.BraidKey.Material.get -> System.ReadOnlyMemory<byte>
+BraidDB.BraidKey.Version.get -> int
+BraidDB.BraidOptions
+BraidDB.BraidOptions.BraidOptions() -> void
+BraidDB.BraidOptions.BusyTimeoutMs.get -> int
+BraidDB.BraidOptions.BusyTimeoutMs.init -> void
+BraidDB.BraidOptions.CheckpointThresholdBytes.get -> long
+BraidDB.BraidOptions.CheckpointThresholdBytes.init -> void
+BraidDB.BraidOptions.Durability.get -> BraidDB.DurabilityMode
+BraidDB.BraidOptions.Durability.init -> void
+BraidDB.BraidOptions.Encryption.get -> BraidDB.BraidEncryptionOptions?
+BraidDB.BraidOptions.Encryption.init -> void
+BraidDB.BraidOptions.MaxBatchBytes.get -> int
+BraidDB.BraidOptions.MaxBatchBytes.init -> void
+BraidDB.BraidOptions.MaxBatchDelayMs.get -> int
+BraidDB.BraidOptions.MaxBatchDelayMs.init -> void
+BraidDB.BraidOptions.MaxBatchTxns.get -> int
+BraidDB.BraidOptions.MaxBatchTxns.init -> void
+BraidDB.BraidOptions.MaxExpansionDepth.get -> int
+BraidDB.BraidOptions.MaxExpansionDepth.init -> void
+BraidDB.BraidOptions.Model.get -> BraidDB.GraphModel?
+BraidDB.BraidOptions.Model.init -> void
+BraidDB.BraidOptions.TimeProvider.get -> System.TimeProvider!
+BraidDB.BraidOptions.TimeProvider.init -> void
+BraidDB.ConstraintViolationException
+BraidDB.ConstraintViolationException.ConstraintViolationException(string! code, string! message) -> void
+BraidDB.ConstraintViolationException.ConstraintViolationException(string! message) -> void
+BraidDB.CorruptDatabaseException
+BraidDB.CorruptDatabaseException.CorruptDatabaseException(string! code, string! message, System.Exception? innerException = null) -> void
+BraidDB.CorruptDatabaseException.CorruptDatabaseException(string! message) -> void
+BraidDB.DatabaseBusyException
+BraidDB.DatabaseBusyException.DatabaseBusyException(string! code, string! message) -> void
+BraidDB.DatabaseBusyException.DatabaseBusyException(string! message) -> void
+BraidDB.DatabaseCheckReport
+BraidDB.DatabaseCheckReport.CheckpointLsn.get -> long
+BraidDB.DatabaseCheckReport.IsHealthy.get -> bool
+BraidDB.DatabaseCheckReport.Issues.get -> System.Collections.Generic.IReadOnlyList<string!>!
+BraidDB.DatabaseCheckReport.NodeCount.get -> int
+BraidDB.DatabaseCheckReport.RelationshipCount.get -> int
+BraidDB.DatabaseCheckReport.VisibleLsn.get -> long
+BraidDB.DatabaseInUseException
+BraidDB.DatabaseInUseException.DatabaseInUseException(string! code, string! message) -> void
+BraidDB.DatabaseInUseException.DatabaseInUseException(string! message, System.Exception? innerException) -> void
+BraidDB.DatabaseInUseException.DatabaseInUseException(string! message) -> void
+BraidDB.DeleteMode
+BraidDB.DeleteMode.Detach = 1 -> BraidDB.DeleteMode
+BraidDB.DeleteMode.Restrict = 0 -> BraidDB.DeleteMode
+BraidDB.DurabilityException
+BraidDB.DurabilityException.DurabilityException(string! code, string! message, System.Exception? innerException = null) -> void
+BraidDB.DurabilityException.DurabilityException(string! message) -> void
+BraidDB.DurabilityMode
+BraidDB.DurabilityMode.Full = 0 -> BraidDB.DurabilityMode
+BraidDB.DurabilityMode.None = 2 -> BraidDB.DurabilityMode
+BraidDB.DurabilityMode.Normal = 1 -> BraidDB.DurabilityMode
+BraidDB.ExplainOperator
+BraidDB.ExplainOperator.Children.get -> System.Collections.Generic.IReadOnlyList<BraidDB.ExplainOperator!>!
+BraidDB.ExplainOperator.Detail.get -> string!
+BraidDB.ExplainOperator.EstimatedRows.get -> long?
+BraidDB.ExplainOperator.IndexName.get -> string?
+BraidDB.ExplainOperator.Kind.get -> string!
+BraidDB.ExplainPlan
+BraidDB.ExplainPlan.CacheKey.get -> string!
+BraidDB.ExplainPlan.Operators.get -> System.Collections.Generic.IReadOnlyList<BraidDB.ExplainOperator!>!
+BraidDB.ExplainPlan.Root.get -> BraidDB.ExplainOperator!
+BraidDB.ExplainPlan.Text.get -> string!
+BraidDB.GraphIdAttribute
+BraidDB.GraphIdAttribute.GraphIdAttribute() -> void
+BraidDB.GraphIgnoreAttribute
+BraidDB.GraphIgnoreAttribute.GraphIgnoreAttribute() -> void
+BraidDB.GraphMappingException
+BraidDB.GraphMappingException.GraphMappingException(string! code, string! message, System.Exception? innerException) -> void
+BraidDB.GraphMappingException.GraphMappingException(string! code, string! message) -> void
+BraidDB.GraphMappingException.GraphMappingException(string! message) -> void
+BraidDB.GraphModel
+BraidDB.GraphModel.Fingerprint.get -> string!
+BraidDB.GraphModel.SchemaMode.get -> BraidDB.SchemaMode
+BraidDB.GraphModelBuilder
+BraidDB.GraphModelBuilder.Build() -> BraidDB.GraphModel!
+BraidDB.GraphModelBuilder.GraphModelBuilder() -> void
+BraidDB.GraphModelBuilder.Node<TNode>(string! label, System.Action<BraidDB.NodeTypeBuilder<TNode!>!>? configure = null) -> BraidDB.GraphModelBuilder!
+BraidDB.GraphModelBuilder.Relationship<TEdge, TFrom, TTo>(string! type, System.Action<BraidDB.RelationshipTypeBuilder<TEdge!>!>? configure = null) -> BraidDB.GraphModelBuilder!
+BraidDB.GraphModelBuilder.SchemaMode(BraidDB.SchemaMode mode) -> BraidDB.GraphModelBuilder!
+BraidDB.GraphNodeAttribute
+BraidDB.GraphNodeAttribute.AdditionalLabels.get -> string![]!
+BraidDB.GraphNodeAttribute.AdditionalLabels.set -> void
+BraidDB.GraphNodeAttribute.GraphNodeAttribute() -> void
+BraidDB.GraphNodeAttribute.GraphNodeAttribute(string! label) -> void
+BraidDB.GraphNodeAttribute.Label.get -> string?
+BraidDB.GraphOptional<TLeft, TEdge, TTarget>
+BraidDB.GraphOptional<TLeft, TEdge, TTarget>.Edge.get -> TEdge?
+BraidDB.GraphOptional<TLeft, TEdge, TTarget>.HasMatch.get -> bool
+BraidDB.GraphOptional<TLeft, TEdge, TTarget>.Left.get -> TLeft
+BraidDB.GraphOptional<TLeft, TEdge, TTarget>.Source.get -> TLeft
+BraidDB.GraphOptional<TLeft, TEdge, TTarget>.Target.get -> TTarget?
+BraidDB.GraphPath<TNode, TEdge>
+BraidDB.GraphPath<TNode, TEdge>.Edges.get -> System.Collections.Generic.IReadOnlyList<TEdge>!
+BraidDB.GraphPath<TNode, TEdge>.End.get -> TNode
+BraidDB.GraphPath<TNode, TEdge>.Length.get -> int
+BraidDB.GraphPath<TNode, TEdge>.Nodes.get -> System.Collections.Generic.IReadOnlyList<TNode>!
+BraidDB.GraphPath<TNode, TEdge>.Start.get -> TNode
+BraidDB.GraphPropertyAttribute
+BraidDB.GraphPropertyAttribute.GraphPropertyAttribute() -> void
+BraidDB.GraphPropertyAttribute.GraphPropertyAttribute(string! name) -> void
+BraidDB.GraphPropertyAttribute.Indexed.get -> bool
+BraidDB.GraphPropertyAttribute.Indexed.set -> void
+BraidDB.GraphPropertyAttribute.Name.get -> string?
+BraidDB.GraphPropertyAttribute.Required.get -> bool
+BraidDB.GraphPropertyAttribute.Required.set -> void
+BraidDB.GraphPropertyAttribute.Unique.get -> bool
+BraidDB.GraphPropertyAttribute.Unique.set -> void
+BraidDB.GraphQuery<TNode, TEdge>
+BraidDB.GraphQuery<TNode, TEdge>.AllAsync(System.Func<TNode, bool>! predicate, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<bool>
+BraidDB.GraphQuery<TNode, TEdge>.AnyAsync(System.Func<TNode, bool>! predicate, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<bool>
+BraidDB.GraphQuery<TNode, TEdge>.AnyAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<bool>
+BraidDB.GraphQuery<TNode, TEdge>.AsAsyncEnumerable(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<TNode>!
+BraidDB.GraphQuery<TNode, TEdge>.Both<TEdgeIn, TNeighbor>(int minHops, int maxHops, BraidDB.PathMode mode = BraidDB.PathMode.Trail, System.Linq.Expressions.Expression<System.Func<TEdgeIn!, bool>!>? edgeFilter = null) -> BraidDB.GraphQuery<TNeighbor!, TEdgeIn!>!
+BraidDB.GraphQuery<TNode, TEdge>.Both<TEdgeIn, TNeighbor>(System.Linq.Expressions.Expression<System.Func<TEdgeIn!, bool>!>? edgeFilter = null) -> BraidDB.GraphQuery<TNeighbor!, TEdgeIn!>!
+BraidDB.GraphQuery<TNode, TEdge>.CountAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<int>
+BraidDB.GraphQuery<TNode, TEdge>.Distinct() -> BraidDB.GraphQuery<TNode, TEdge>!
+BraidDB.GraphQuery<TNode, TEdge>.ExplainAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<BraidDB.ExplainPlan!>
+BraidDB.GraphQuery<TNode, TEdge>.FirstOrDefaultAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<TNode?>
+BraidDB.GraphQuery<TNode, TEdge>.In<TEdgeIn, TFrom>(int minHops, int maxHops, BraidDB.PathMode mode = BraidDB.PathMode.Trail, System.Linq.Expressions.Expression<System.Func<TEdgeIn!, bool>!>? edgeFilter = null) -> BraidDB.GraphQuery<TFrom!, TEdgeIn!>!
+BraidDB.GraphQuery<TNode, TEdge>.In<TEdgeIn, TFrom>(System.Linq.Expressions.Expression<System.Func<TEdgeIn!, bool>!>? edgeFilter = null) -> BraidDB.GraphQuery<TFrom!, TEdgeIn!>!
+BraidDB.GraphQuery<TNode, TEdge>.LongCountAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<long>
+BraidDB.GraphQuery<TNode, TEdge>.OptionalBoth<TEdgeIn, TNeighbor>(System.Linq.Expressions.Expression<System.Func<TEdgeIn!, bool>!>? edgeFilter = null) -> BraidDB.GraphQuery<BraidDB.GraphOptional<TNode, TEdgeIn!, TNeighbor!>!, TEdgeIn!>!
+BraidDB.GraphQuery<TNode, TEdge>.OptionalIn<TEdgeIn, TFrom>(System.Linq.Expressions.Expression<System.Func<TEdgeIn!, bool>!>? edgeFilter = null) -> BraidDB.GraphQuery<BraidDB.GraphOptional<TNode, TEdgeIn!, TFrom!>!, TEdgeIn!>!
+BraidDB.GraphQuery<TNode, TEdge>.OptionalOut<TEdgeIn, TTo>(System.Linq.Expressions.Expression<System.Func<TEdgeIn!, bool>!>? edgeFilter = null) -> BraidDB.GraphQuery<BraidDB.GraphOptional<TNode, TEdgeIn!, TTo!>!, TEdgeIn!>!
+BraidDB.GraphQuery<TNode, TEdge>.OrderBy<TKey>(System.Linq.Expressions.Expression<System.Func<TNode, TKey>!>! keySelector) -> BraidDB.GraphQuery<TNode, TEdge>!
+BraidDB.GraphQuery<TNode, TEdge>.OrderByDescending<TKey>(System.Linq.Expressions.Expression<System.Func<TNode, TKey>!>! keySelector) -> BraidDB.GraphQuery<TNode, TEdge>!
+BraidDB.GraphQuery<TNode, TEdge>.Out<TEdgeIn, TTo>(int minHops, int maxHops, BraidDB.PathMode mode = BraidDB.PathMode.Trail, System.Linq.Expressions.Expression<System.Func<TEdgeIn!, bool>!>? edgeFilter = null) -> BraidDB.GraphQuery<TTo!, TEdgeIn!>!
+BraidDB.GraphQuery<TNode, TEdge>.Out<TEdgeIn, TTo>(System.Linq.Expressions.Expression<System.Func<TEdgeIn!, bool>!>? edgeFilter = null) -> BraidDB.GraphQuery<TTo!, TEdgeIn!>!
+BraidDB.GraphQuery<TNode, TEdge>.PathsAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<System.Collections.Generic.IReadOnlyList<BraidDB.GraphPath<TNode, TEdge>!>!>
+BraidDB.GraphQuery<TNode, TEdge>.Select<TResult>(System.Linq.Expressions.Expression<System.Func<TNode, TResult>!>! selector) -> BraidDB.GraphQuery<TResult, TEdge>!
+BraidDB.GraphQuery<TNode, TEdge>.SingleOrDefaultAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<TNode?>
+BraidDB.GraphQuery<TNode, TEdge>.Skip(int count) -> BraidDB.GraphQuery<TNode, TEdge>!
+BraidDB.GraphQuery<TNode, TEdge>.Take(int count) -> BraidDB.GraphQuery<TNode, TEdge>!
+BraidDB.GraphQuery<TNode, TEdge>.ThenBy<TKey>(System.Linq.Expressions.Expression<System.Func<TNode, TKey>!>! keySelector) -> BraidDB.GraphQuery<TNode, TEdge>!
+BraidDB.GraphQuery<TNode, TEdge>.ThenByDescending<TKey>(System.Linq.Expressions.Expression<System.Func<TNode, TKey>!>! keySelector) -> BraidDB.GraphQuery<TNode, TEdge>!
+BraidDB.GraphQuery<TNode, TEdge>.ToListAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<System.Collections.Generic.IReadOnlyList<TNode>!>
+BraidDB.GraphQuery<TNode, TEdge>.Where(System.Linq.Expressions.Expression<System.Func<TNode, bool>!>! predicate) -> BraidDB.GraphQuery<TNode, TEdge>!
+BraidDB.GraphRelationshipAttribute
+BraidDB.GraphRelationshipAttribute.GraphRelationshipAttribute() -> void
+BraidDB.GraphRelationshipAttribute.GraphRelationshipAttribute(string! type) -> void
+BraidDB.GraphRelationshipAttribute.Type.get -> string?
+BraidDB.IBraidKeyProvider
+BraidDB.IBraidKeyProvider.GetKey(string! keyId, int keyVersion, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> BraidDB.BraidKey!
+BraidDB.IReadSession
+BraidDB.IReadSession.From<TNode>() -> BraidDB.GraphQuery<TNode!, object!>!
+BraidDB.IReadSession.GetAsync<TNode>(int key, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<TNode?>
+BraidDB.IReadSession.GetAsync<TNode>(long key, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<TNode?>
+BraidDB.IReadSession.GetAsync<TNode>(string! key, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<TNode?>
+BraidDB.IReadSession.GetAsync<TNode>(System.Guid key, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<TNode?>
+BraidDB.IReadSession.VisibleVersion.get -> long
+BraidDB.IRelationship<TFrom, TTo>
+BraidDB.IWriteSession
+BraidDB.IWriteSession.AddAsync<TNode>(TNode! entity, params string![]! additionalLabels) -> System.Threading.Tasks.ValueTask<BraidDB.NodeHandle>
+BraidDB.IWriteSession.AddAsync<TNode>(TNode! entity, System.Threading.CancellationToken cancellationToken, params string![]! additionalLabels) -> System.Threading.Tasks.ValueTask<BraidDB.NodeHandle>
+BraidDB.IWriteSession.AddLabelAsync<TNode>(int key, string! label, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+BraidDB.IWriteSession.AddLabelAsync<TNode>(long key, string! label, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+BraidDB.IWriteSession.AddLabelAsync<TNode>(string! key, string! label, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+BraidDB.IWriteSession.AddLabelAsync<TNode>(System.Guid key, string! label, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+BraidDB.IWriteSession.AddRangeAsync<TNode>(System.Collections.Generic.IEnumerable<TNode!>! entities, params string![]! additionalLabels) -> System.Threading.Tasks.ValueTask<System.Collections.Generic.IReadOnlyList<BraidDB.NodeHandle>!>
+BraidDB.IWriteSession.AddRangeAsync<TNode>(System.Collections.Generic.IEnumerable<TNode!>! entities, System.Threading.CancellationToken cancellationToken, params string![]! additionalLabels) -> System.Threading.Tasks.ValueTask<System.Collections.Generic.IReadOnlyList<BraidDB.NodeHandle>!>
+BraidDB.IWriteSession.CommitAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+BraidDB.IWriteSession.DeleteAsync<TEdge, TKey>(TKey key, bool throwIfMissing = false, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+BraidDB.IWriteSession.DeleteAsync<TEdge>(BraidDB.RelationshipHandle<TEdge!> handle, bool throwIfMissing = false, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+BraidDB.IWriteSession.DeleteAsync<TNode>(int key, BraidDB.DeleteMode mode = BraidDB.DeleteMode.Restrict, bool throwIfMissing = false, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+BraidDB.IWriteSession.DeleteAsync<TNode>(long key, BraidDB.DeleteMode mode = BraidDB.DeleteMode.Restrict, bool throwIfMissing = false, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+BraidDB.IWriteSession.DeleteAsync<TNode>(string! key, BraidDB.DeleteMode mode = BraidDB.DeleteMode.Restrict, bool throwIfMissing = false, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+BraidDB.IWriteSession.DeleteAsync<TNode>(System.Guid key, BraidDB.DeleteMode mode = BraidDB.DeleteMode.Restrict, bool throwIfMissing = false, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+BraidDB.IWriteSession.RelateAsync<TFrom, TEdge, TTo>(TFrom! source, TTo! target, TEdge! edge, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<BraidDB.RelationshipHandle<TEdge!>>
+BraidDB.IWriteSession.RemoveLabelAsync<TNode>(int key, string! label, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+BraidDB.IWriteSession.RemoveLabelAsync<TNode>(long key, string! label, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+BraidDB.IWriteSession.RemoveLabelAsync<TNode>(string! key, string! label, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+BraidDB.IWriteSession.RemoveLabelAsync<TNode>(System.Guid key, string! label, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+BraidDB.IWriteSession.RollbackAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+BraidDB.IWriteSession.UpdateAsync<TEdge>(BraidDB.RelationshipHandle<TEdge!> handle, TEdge! edge, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+BraidDB.IWriteSession.UpdateAsync<TNode>(BraidDB.NodeHandle handle, TNode! entity, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+BraidDB.IWriteSession.UpdateAsync<TNode>(TNode! entity, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+BraidDB.KeyMutationException
+BraidDB.KeyMutationException.KeyMutationException(string! code, string! message) -> void
+BraidDB.KeyMutationException.KeyMutationException(string! message) -> void
+BraidDB.Mapping.IGraphEntityMapper<T>
+BraidDB.Mapping.IGraphEntityMapper<T>.ReadProperties(BraidDB.Mapping.IGraphPropertyReader! reader) -> T!
+BraidDB.Mapping.IGraphEntityMapper<T>.WriteProperties(T! entity, BraidDB.Mapping.IGraphPropertyWriter! writer) -> void
+BraidDB.Mapping.IGraphPropertyReader
+BraidDB.Mapping.IGraphPropertyReader.TryRead(string! name, out BraidDB.Values.GraphValue value) -> bool
+BraidDB.Mapping.IGraphPropertyWriter
+BraidDB.Mapping.IGraphPropertyWriter.Write(string! name, BraidDB.Values.GraphValue value) -> void
+BraidDB.ModelMismatchException
+BraidDB.ModelMismatchException.Differences.get -> System.Collections.Generic.IReadOnlyList<string!>!
+BraidDB.ModelMismatchException.ModelMismatchException(string! code, string! message, System.Collections.Generic.IReadOnlyList<string!>? differences = null) -> void
+BraidDB.ModelMismatchException.ModelMismatchException(string! message) -> void
+BraidDB.ModelValidationException
+BraidDB.ModelValidationException.ModelValidationException(string! code, string! message) -> void
+BraidDB.ModelValidationException.ModelValidationException(string! message) -> void
+BraidDB.NodeHandle
+BraidDB.NodeHandle.Equals(BraidDB.NodeHandle other) -> bool
+BraidDB.NodeHandle.IsNone.get -> bool
+BraidDB.NodeHandle.NodeHandle() -> void
+BraidDB.NodeTypeBuilder<TNode>
+BraidDB.NodeTypeBuilder<TNode>.AdditionalLabel(string! label) -> BraidDB.NodeTypeBuilder<TNode!>!
+BraidDB.NodeTypeBuilder<TNode>.CompositeIndex(params System.Linq.Expressions.Expression<System.Func<TNode!, object?>!>![]! properties) -> BraidDB.NodeTypeBuilder<TNode!>!
+BraidDB.NodeTypeBuilder<TNode>.CompositeUnique(params System.Linq.Expressions.Expression<System.Func<TNode!, object?>!>![]! properties) -> BraidDB.NodeTypeBuilder<TNode!>!
+BraidDB.NodeTypeBuilder<TNode>.Id<TKey>(System.Linq.Expressions.Expression<System.Func<TNode!, TKey>!>! selector, string? name = null) -> BraidDB.NodeTypeBuilder<TNode!>!
+BraidDB.NodeTypeBuilder<TNode>.Ignore<TProp>(System.Linq.Expressions.Expression<System.Func<TNode!, TProp>!>! selector) -> BraidDB.NodeTypeBuilder<TNode!>!
+BraidDB.NodeTypeBuilder<TNode>.Mapper(BraidDB.Mapping.IGraphEntityMapper<TNode!>! mapper) -> BraidDB.NodeTypeBuilder<TNode!>!
+BraidDB.NodeTypeBuilder<TNode>.Property<TProp>(System.Linq.Expressions.Expression<System.Func<TNode!, TProp>!>! selector, string? name = null, bool required = false, bool indexed = false, bool unique = false) -> BraidDB.NodeTypeBuilder<TNode!>!
+BraidDB.Paged.PagedGraphDatabase
+BraidDB.Paged.PagedGraphDatabase.BackupAsync(string! destinationPath, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+BraidDB.Paged.PagedGraphDatabase.BeginWriteAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<BraidDB.Paged.PagedWriteTransaction!>
+BraidDB.Paged.PagedGraphDatabase.CacheCapacityPages.get -> int
+BraidDB.Paged.PagedGraphDatabase.CacheEvictions.get -> long
+BraidDB.Paged.PagedGraphDatabase.CheckpointAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+BraidDB.Paged.PagedGraphDatabase.CompactAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+BraidDB.Paged.PagedGraphDatabase.DisposeAsync() -> System.Threading.Tasks.ValueTask
+BraidDB.Paged.PagedGraphDatabase.FilePath.get -> string!
+BraidDB.Paged.PagedGraphDatabase.GetIncoming(ulong targetId) -> System.Collections.Generic.IEnumerable<BraidDB.Paged.PagedRelationship!>!
+BraidDB.Paged.PagedGraphDatabase.GetOutgoing(ulong sourceId) -> System.Collections.Generic.IEnumerable<BraidDB.Paged.PagedRelationship!>!
+BraidDB.Paged.PagedGraphDatabase.ReadOnly.get -> bool
+BraidDB.Paged.PagedGraphDatabase.ScanNodesByLabel(int labelId, int? limit = null) -> System.Collections.Generic.IEnumerable<BraidDB.Paged.PagedNode!>!
+BraidDB.Paged.PagedGraphDatabase.ScanRelationshipsByType(int typeId, int? limit = null) -> System.Collections.Generic.IEnumerable<BraidDB.Paged.PagedRelationship!>!
+BraidDB.Paged.PagedGraphDatabase.TryGetNode(ulong id, out BraidDB.Paged.PagedNode? node) -> bool
+BraidDB.Paged.PagedGraphDatabase.TryGetRelationship(ulong id, out BraidDB.Paged.PagedRelationship? relationship) -> bool
+BraidDB.Paged.PagedGraphDatabase.VisibleVersion.get -> long
+BraidDB.Paged.PagedGraphOptions
+BraidDB.Paged.PagedGraphOptions.Durability.get -> BraidDB.DurabilityMode
+BraidDB.Paged.PagedGraphOptions.Durability.init -> void
+BraidDB.Paged.PagedGraphOptions.Encryption.get -> BraidDB.BraidEncryptionOptions?
+BraidDB.Paged.PagedGraphOptions.Encryption.init -> void
+BraidDB.Paged.PagedGraphOptions.MemoryBudgetBytes.get -> long
+BraidDB.Paged.PagedGraphOptions.MemoryBudgetBytes.init -> void
+BraidDB.Paged.PagedGraphOptions.PagedGraphOptions() -> void
+BraidDB.Paged.PagedGraphOptions.WalCheckpointThresholdBytes.get -> long
+BraidDB.Paged.PagedGraphOptions.WalCheckpointThresholdBytes.init -> void
+BraidDB.Paged.PagedNode
+BraidDB.Paged.PagedNode.<Clone>$() -> BraidDB.Paged.PagedNode!
+BraidDB.Paged.PagedNode.Deconstruct(out ulong Id, out long VersionLsn, out System.Collections.Generic.IReadOnlyList<int>! LabelIds, out System.Collections.Generic.IReadOnlyDictionary<int, BraidDB.Values.GraphValue>! Properties, out int PrimaryLabelId) -> void
+BraidDB.Paged.PagedNode.Equals(BraidDB.Paged.PagedNode? other) -> bool
+BraidDB.Paged.PagedNode.Id.get -> ulong
+BraidDB.Paged.PagedNode.Id.init -> void
+BraidDB.Paged.PagedNode.LabelIds.get -> System.Collections.Generic.IReadOnlyList<int>!
+BraidDB.Paged.PagedNode.LabelIds.init -> void
+BraidDB.Paged.PagedNode.PagedNode(ulong Id, long VersionLsn, System.Collections.Generic.IReadOnlyList<int>! LabelIds, System.Collections.Generic.IReadOnlyDictionary<int, BraidDB.Values.GraphValue>! Properties, int PrimaryLabelId) -> void
+BraidDB.Paged.PagedNode.PrimaryLabelId.get -> int
+BraidDB.Paged.PagedNode.PrimaryLabelId.init -> void
+BraidDB.Paged.PagedNode.Properties.get -> System.Collections.Generic.IReadOnlyDictionary<int, BraidDB.Values.GraphValue>!
+BraidDB.Paged.PagedNode.Properties.init -> void
+BraidDB.Paged.PagedNode.VersionLsn.get -> long
+BraidDB.Paged.PagedNode.VersionLsn.init -> void
+BraidDB.Paged.PagedRelationship
+BraidDB.Paged.PagedRelationship.<Clone>$() -> BraidDB.Paged.PagedRelationship!
+BraidDB.Paged.PagedRelationship.Deconstruct(out ulong Id, out long VersionLsn, out int TypeId, out ulong SourceId, out ulong TargetId, out System.Collections.Generic.IReadOnlyDictionary<int, BraidDB.Values.GraphValue>! Properties) -> void
+BraidDB.Paged.PagedRelationship.Equals(BraidDB.Paged.PagedRelationship? other) -> bool
+BraidDB.Paged.PagedRelationship.Id.get -> ulong
+BraidDB.Paged.PagedRelationship.Id.init -> void
+BraidDB.Paged.PagedRelationship.PagedRelationship(ulong Id, long VersionLsn, int TypeId, ulong SourceId, ulong TargetId, System.Collections.Generic.IReadOnlyDictionary<int, BraidDB.Values.GraphValue>! Properties) -> void
+BraidDB.Paged.PagedRelationship.Properties.get -> System.Collections.Generic.IReadOnlyDictionary<int, BraidDB.Values.GraphValue>!
+BraidDB.Paged.PagedRelationship.Properties.init -> void
+BraidDB.Paged.PagedRelationship.SourceId.get -> ulong
+BraidDB.Paged.PagedRelationship.SourceId.init -> void
+BraidDB.Paged.PagedRelationship.TargetId.get -> ulong
+BraidDB.Paged.PagedRelationship.TargetId.init -> void
+BraidDB.Paged.PagedRelationship.TypeId.get -> int
+BraidDB.Paged.PagedRelationship.TypeId.init -> void
+BraidDB.Paged.PagedRelationship.VersionLsn.get -> long
+BraidDB.Paged.PagedRelationship.VersionLsn.init -> void
+BraidDB.Paged.PagedWriteTransaction
+BraidDB.Paged.PagedWriteTransaction.AllocateNodeId() -> ulong
+BraidDB.Paged.PagedWriteTransaction.AllocateRelationshipId() -> ulong
+BraidDB.Paged.PagedWriteTransaction.CommitAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+BraidDB.Paged.PagedWriteTransaction.DeleteNode(ulong id) -> bool
+BraidDB.Paged.PagedWriteTransaction.DeleteRelationship(ulong id) -> bool
+BraidDB.Paged.PagedWriteTransaction.DisposeAsync() -> System.Threading.Tasks.ValueTask
+BraidDB.Paged.PagedWriteTransaction.PutNode(BraidDB.Paged.PagedNode! node) -> void
+BraidDB.Paged.PagedWriteTransaction.PutRelationship(BraidDB.Paged.PagedRelationship! relationship) -> void
+BraidDB.Paged.PagedWriteTransaction.RollbackAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+BraidDB.Paged.PagedWriteTransaction.VisibleVersion.get -> long
+BraidDB.PathMode
+BraidDB.PathMode.Trail = 0 -> BraidDB.PathMode
+BraidDB.PathMode.Walk = 1 -> BraidDB.PathMode
+BraidDB.QueryLimitException
+BraidDB.QueryLimitException.QueryLimitException(string! code, string! message) -> void
+BraidDB.QueryLimitException.QueryLimitException(string! message) -> void
+BraidDB.QueryTimeoutException
+BraidDB.QueryTimeoutException.QueryTimeoutException(string! code, string! message) -> void
+BraidDB.QueryTimeoutException.QueryTimeoutException(string! message) -> void
+BraidDB.QueryTranslationException
+BraidDB.QueryTranslationException.QueryTranslationException(string! code, string! message) -> void
+BraidDB.QueryTranslationException.QueryTranslationException(string! message) -> void
+BraidDB.RelationshipHandle<TEdge>
+BraidDB.RelationshipHandle<TEdge>.Equals(BraidDB.RelationshipHandle<TEdge!> other) -> bool
+BraidDB.RelationshipHandle<TEdge>.IsNone.get -> bool
+BraidDB.RelationshipHandle<TEdge>.RelationshipHandle() -> void
+BraidDB.RelationshipTypeBuilder<TEdge>
+BraidDB.RelationshipTypeBuilder<TEdge>.CompositeIndex(params System.Linq.Expressions.Expression<System.Func<TEdge!, object?>!>![]! properties) -> BraidDB.RelationshipTypeBuilder<TEdge!>!
+BraidDB.RelationshipTypeBuilder<TEdge>.CompositeUnique(params System.Linq.Expressions.Expression<System.Func<TEdge!, object?>!>![]! properties) -> BraidDB.RelationshipTypeBuilder<TEdge!>!
+BraidDB.RelationshipTypeBuilder<TEdge>.Id<TKey>(System.Linq.Expressions.Expression<System.Func<TEdge!, TKey>!>! selector, string? name = null) -> BraidDB.RelationshipTypeBuilder<TEdge!>!
+BraidDB.RelationshipTypeBuilder<TEdge>.Ignore<TProp>(System.Linq.Expressions.Expression<System.Func<TEdge!, TProp>!>! selector) -> BraidDB.RelationshipTypeBuilder<TEdge!>!
+BraidDB.RelationshipTypeBuilder<TEdge>.Mapper(BraidDB.Mapping.IGraphEntityMapper<TEdge!>! mapper) -> BraidDB.RelationshipTypeBuilder<TEdge!>!
+BraidDB.RelationshipTypeBuilder<TEdge>.Property<TProp>(System.Linq.Expressions.Expression<System.Func<TEdge!, TProp>!>! selector, string? name = null, bool required = false, bool indexed = false, bool unique = false) -> BraidDB.RelationshipTypeBuilder<TEdge!>!
+BraidDB.SchemaMode
+BraidDB.SchemaMode.Closed = 1 -> BraidDB.SchemaMode
+BraidDB.SchemaMode.Open = 0 -> BraidDB.SchemaMode
+BraidDB.ShortestPathKind
+BraidDB.ShortestPathKind.All = 1 -> BraidDB.ShortestPathKind
+BraidDB.ShortestPathKind.Any = 0 -> BraidDB.ShortestPathKind
+BraidDB.ShortestPathResult<TNode, TEdge>
+BraidDB.ShortestPathResult<TNode, TEdge>.Count.get -> int
+BraidDB.ShortestPathResult<TNode, TEdge>.GetEnumerator() -> System.Collections.Generic.IEnumerator<BraidDB.GraphPath<TNode, TEdge>!>!
+BraidDB.ShortestPathResult<TNode, TEdge>.HasPath.get -> bool
+BraidDB.ShortestPathResult<TNode, TEdge>.Path.get -> BraidDB.GraphPath<TNode, TEdge>?
+BraidDB.ShortestPathResult<TNode, TEdge>.Paths.get -> System.Collections.Generic.IReadOnlyList<BraidDB.GraphPath<TNode, TEdge>!>!
+BraidDB.ShortestPathResult<TNode, TEdge>.this[int index].get -> BraidDB.GraphPath<TNode, TEdge>!
+BraidDB.UniqueConstraintViolationException
+BraidDB.UniqueConstraintViolationException.UniqueConstraintViolationException(string! code, string! message) -> void
+BraidDB.UniqueConstraintViolationException.UniqueConstraintViolationException(string! message) -> void
+BraidDB.UnsupportedFeatureException
+BraidDB.UnsupportedFeatureException.UnsupportedFeatureException(string! code, string! message) -> void
+BraidDB.UnsupportedFeatureException.UnsupportedFeatureException(string! message) -> void
+BraidDB.UnsupportedFormatException
+BraidDB.UnsupportedFormatException.UnsupportedFormatException(string! code, string! message) -> void
+BraidDB.UnsupportedFormatException.UnsupportedFormatException(string! message) -> void
+BraidDB.Values.GraphValue
+BraidDB.Values.GraphValue.AsBoolean() -> bool
+BraidDB.Values.GraphValue.AsBytes() -> System.ReadOnlySpan<byte>
+BraidDB.Values.GraphValue.AsDate() -> System.DateOnly
+BraidDB.Values.GraphValue.AsDecimal() -> decimal
+BraidDB.Values.GraphValue.AsDouble() -> double
+BraidDB.Values.GraphValue.AsDuration() -> System.TimeSpan
+BraidDB.Values.GraphValue.AsInt64() -> long
+BraidDB.Values.GraphValue.AsList() -> System.Collections.Generic.IReadOnlyList<BraidDB.Values.GraphValue>!
+BraidDB.Values.GraphValue.AsLocalDateTime() -> System.DateTime
+BraidDB.Values.GraphValue.AsLocalTime() -> System.TimeOnly
+BraidDB.Values.GraphValue.AsString() -> string!
+BraidDB.Values.GraphValue.AsUuid() -> System.Guid
+BraidDB.Values.GraphValue.AsZonedDateTime() -> System.DateTimeOffset
+BraidDB.Values.GraphValue.CompareTo(BraidDB.Values.GraphValue other) -> int
+BraidDB.Values.GraphValue.Equals(BraidDB.Values.GraphValue other) -> bool
+BraidDB.Values.GraphValue.GraphValue() -> void
+BraidDB.Values.GraphValue.Kind.get -> BraidDB.Values.GraphValueKind
+BraidDB.Values.GraphValueKind
+BraidDB.Values.GraphValueKind.Boolean = 1 -> BraidDB.Values.GraphValueKind
+BraidDB.Values.GraphValueKind.Bytes = 7 -> BraidDB.Values.GraphValueKind
+BraidDB.Values.GraphValueKind.Date = 8 -> BraidDB.Values.GraphValueKind
+BraidDB.Values.GraphValueKind.Decimal = 4 -> BraidDB.Values.GraphValueKind
+BraidDB.Values.GraphValueKind.Duration = 12 -> BraidDB.Values.GraphValueKind
+BraidDB.Values.GraphValueKind.Float = 3 -> BraidDB.Values.GraphValueKind
+BraidDB.Values.GraphValueKind.Integer = 2 -> BraidDB.Values.GraphValueKind
+BraidDB.Values.GraphValueKind.List = 13 -> BraidDB.Values.GraphValueKind
+BraidDB.Values.GraphValueKind.LocalDateTime = 10 -> BraidDB.Values.GraphValueKind
+BraidDB.Values.GraphValueKind.LocalTime = 9 -> BraidDB.Values.GraphValueKind
+BraidDB.Values.GraphValueKind.String = 5 -> BraidDB.Values.GraphValueKind
+BraidDB.Values.GraphValueKind.Uuid = 6 -> BraidDB.Values.GraphValueKind
+BraidDB.Values.GraphValueKind.ZonedDateTime = 11 -> BraidDB.Values.GraphValueKind
+override BraidDB.ExplainPlan.ToString() -> string!
+override BraidDB.NodeHandle.Equals(object? obj) -> bool
+override BraidDB.NodeHandle.GetHashCode() -> int
+override BraidDB.NodeHandle.ToString() -> string!
+override BraidDB.Paged.PagedNode.Equals(object? obj) -> bool
+override BraidDB.Paged.PagedNode.GetHashCode() -> int
+override BraidDB.Paged.PagedNode.ToString() -> string!
+override BraidDB.Paged.PagedRelationship.Equals(object? obj) -> bool
+override BraidDB.Paged.PagedRelationship.GetHashCode() -> int
+override BraidDB.Paged.PagedRelationship.ToString() -> string!
+override BraidDB.RelationshipHandle<TEdge>.Equals(object? obj) -> bool
+override BraidDB.RelationshipHandle<TEdge>.GetHashCode() -> int
+override BraidDB.RelationshipHandle<TEdge>.ToString() -> string!
+override BraidDB.Values.GraphValue.Equals(object? obj) -> bool
+override BraidDB.Values.GraphValue.GetHashCode() -> int
+override BraidDB.Values.GraphValue.ToString() -> string!
+static BraidDB.BraidDatabase.CreateInMemoryAsync(BraidDB.BraidOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<BraidDB.BraidDatabase!>
+static BraidDB.BraidDatabase.OpenAsync(string! path, BraidDB.BraidOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<BraidDB.BraidDatabase!>
+static BraidDB.BraidDatabase.OpenAsync(string! path, BraidDB.GraphModel! model, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<BraidDB.BraidDatabase!>
+static BraidDB.BraidDatabase.OpenReadOnlyAsync(string! path, BraidDB.BraidOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<BraidDB.BraidDatabase!>
+static BraidDB.BraidDatabase.ReEncryptAsync(string! sourcePath, string! destinationPath, BraidDB.BraidOptions? sourceOptions, BraidDB.BraidOptions? destinationOptions, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+static BraidDB.BraidDatabase.RestoreAsync(string! backupPath, string! destinationPath, BraidDB.BraidOptions! options, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+static BraidDB.BraidDatabase.RestoreAsync(string! backupPath, string! destinationPath, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+static BraidDB.NodeHandle.operator !=(BraidDB.NodeHandle left, BraidDB.NodeHandle right) -> bool
+static BraidDB.NodeHandle.operator ==(BraidDB.NodeHandle left, BraidDB.NodeHandle right) -> bool
+static BraidDB.Paged.PagedGraphDatabase.OpenAsync(string! path, BraidDB.Paged.PagedGraphOptions? options = null, bool readOnly = false, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<BraidDB.Paged.PagedGraphDatabase!>
+static BraidDB.Paged.PagedGraphDatabase.ReEncryptAsync(string! sourcePath, string! destinationPath, BraidDB.Paged.PagedGraphOptions? sourceOptions, BraidDB.Paged.PagedGraphOptions? destinationOptions, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+static BraidDB.Paged.PagedGraphDatabase.RestoreAsync(string! backupPath, string! destinationPath, BraidDB.Paged.PagedGraphOptions! options, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+static BraidDB.Paged.PagedGraphDatabase.RestoreAsync(string! backupPath, string! destinationPath, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+static BraidDB.Paged.PagedNode.operator !=(BraidDB.Paged.PagedNode? left, BraidDB.Paged.PagedNode? right) -> bool
+static BraidDB.Paged.PagedNode.operator ==(BraidDB.Paged.PagedNode? left, BraidDB.Paged.PagedNode? right) -> bool
+static BraidDB.Paged.PagedRelationship.operator !=(BraidDB.Paged.PagedRelationship? left, BraidDB.Paged.PagedRelationship? right) -> bool
+static BraidDB.Paged.PagedRelationship.operator ==(BraidDB.Paged.PagedRelationship? left, BraidDB.Paged.PagedRelationship? right) -> bool
+static BraidDB.RelationshipHandle<TEdge>.operator !=(BraidDB.RelationshipHandle<TEdge!> left, BraidDB.RelationshipHandle<TEdge!> right) -> bool
+static BraidDB.RelationshipHandle<TEdge>.operator ==(BraidDB.RelationshipHandle<TEdge!> left, BraidDB.RelationshipHandle<TEdge!> right) -> bool
+static BraidDB.ShortestPathResult<TNode, TEdge>.implicit operator BraidDB.GraphPath<TNode, TEdge>?(BraidDB.ShortestPathResult<TNode, TEdge>! result) -> BraidDB.GraphPath<TNode, TEdge>?
+static BraidDB.Values.GraphValue.From(bool value) -> BraidDB.Values.GraphValue
+static BraidDB.Values.GraphValue.From(decimal value) -> BraidDB.Values.GraphValue
+static BraidDB.Values.GraphValue.From(double value) -> BraidDB.Values.GraphValue
+static BraidDB.Values.GraphValue.From(long value) -> BraidDB.Values.GraphValue
+static BraidDB.Values.GraphValue.From(string! value) -> BraidDB.Values.GraphValue
+static BraidDB.Values.GraphValue.From(System.DateOnly value) -> BraidDB.Values.GraphValue
+static BraidDB.Values.GraphValue.From(System.Guid value) -> BraidDB.Values.GraphValue
+static BraidDB.Values.GraphValue.From(System.TimeOnly value) -> BraidDB.Values.GraphValue
+static BraidDB.Values.GraphValue.FromBytes(System.ReadOnlySpan<byte> value) -> BraidDB.Values.GraphValue
+static BraidDB.Values.GraphValue.FromDuration(System.TimeSpan value) -> BraidDB.Values.GraphValue
+static BraidDB.Values.GraphValue.FromList(System.Collections.Generic.IEnumerable<BraidDB.Values.GraphValue>! values) -> BraidDB.Values.GraphValue
+static BraidDB.Values.GraphValue.FromLocalDateTime(System.DateTime value) -> BraidDB.Values.GraphValue
+static BraidDB.Values.GraphValue.FromZonedDateTime(System.DateTimeOffset value) -> BraidDB.Values.GraphValue
+static BraidDB.Values.GraphValue.operator !=(BraidDB.Values.GraphValue left, BraidDB.Values.GraphValue right) -> bool
+static BraidDB.Values.GraphValue.operator <(BraidDB.Values.GraphValue left, BraidDB.Values.GraphValue right) -> bool
+static BraidDB.Values.GraphValue.operator <=(BraidDB.Values.GraphValue left, BraidDB.Values.GraphValue right) -> bool
+static BraidDB.Values.GraphValue.operator ==(BraidDB.Values.GraphValue left, BraidDB.Values.GraphValue right) -> bool
+static BraidDB.Values.GraphValue.operator >(BraidDB.Values.GraphValue left, BraidDB.Values.GraphValue right) -> bool
+static BraidDB.Values.GraphValue.operator >=(BraidDB.Values.GraphValue left, BraidDB.Values.GraphValue right) -> bool

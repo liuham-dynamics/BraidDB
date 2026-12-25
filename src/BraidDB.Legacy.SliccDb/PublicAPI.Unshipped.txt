@@ -1,0 +1,119 @@
+#nullable enable
+BraidDB.Legacy.SliccDb.LegacyImportCounts
+BraidDB.Legacy.SliccDb.LegacyImportCounts.<Clone>$() -> BraidDB.Legacy.SliccDb.LegacyImportCounts!
+BraidDB.Legacy.SliccDb.LegacyImportCounts.Deconstruct(out int Nodes, out int Relations, out int Schemas) -> void
+BraidDB.Legacy.SliccDb.LegacyImportCounts.Equals(BraidDB.Legacy.SliccDb.LegacyImportCounts? other) -> bool
+BraidDB.Legacy.SliccDb.LegacyImportCounts.LegacyImportCounts(int Nodes, int Relations, int Schemas) -> void
+BraidDB.Legacy.SliccDb.LegacyImportCounts.Nodes.get -> int
+BraidDB.Legacy.SliccDb.LegacyImportCounts.Nodes.init -> void
+BraidDB.Legacy.SliccDb.LegacyImportCounts.Relations.get -> int
+BraidDB.Legacy.SliccDb.LegacyImportCounts.Relations.init -> void
+BraidDB.Legacy.SliccDb.LegacyImportCounts.Schemas.get -> int
+BraidDB.Legacy.SliccDb.LegacyImportCounts.Schemas.init -> void
+BraidDB.Legacy.SliccDb.LegacyImportException
+BraidDB.Legacy.SliccDb.LegacyImportException.LegacyImportException(string! code, string! message, System.Exception? innerException = null, BraidDB.Legacy.SliccDb.LegacyImportReport? report = null) -> void
+BraidDB.Legacy.SliccDb.LegacyImportException.Report.get -> BraidDB.Legacy.SliccDb.LegacyImportReport?
+BraidDB.Legacy.SliccDb.LegacyImportIssue
+BraidDB.Legacy.SliccDb.LegacyImportIssue.<Clone>$() -> BraidDB.Legacy.SliccDb.LegacyImportIssue!
+BraidDB.Legacy.SliccDb.LegacyImportIssue.Code.get -> string!
+BraidDB.Legacy.SliccDb.LegacyImportIssue.Code.init -> void
+BraidDB.Legacy.SliccDb.LegacyImportIssue.Deconstruct(out string! Severity, out string! Code, out string! Entity, out string! Message) -> void
+BraidDB.Legacy.SliccDb.LegacyImportIssue.Entity.get -> string!
+BraidDB.Legacy.SliccDb.LegacyImportIssue.Entity.init -> void
+BraidDB.Legacy.SliccDb.LegacyImportIssue.Equals(BraidDB.Legacy.SliccDb.LegacyImportIssue? other) -> bool
+BraidDB.Legacy.SliccDb.LegacyImportIssue.LegacyImportIssue(string! Severity, string! Code, string! Entity, string! Message) -> void
+BraidDB.Legacy.SliccDb.LegacyImportIssue.Message.get -> string!
+BraidDB.Legacy.SliccDb.LegacyImportIssue.Message.init -> void
+BraidDB.Legacy.SliccDb.LegacyImportIssue.Severity.get -> string!
+BraidDB.Legacy.SliccDb.LegacyImportIssue.Severity.init -> void
+BraidDB.Legacy.SliccDb.LegacyImportOptions
+BraidDB.Legacy.SliccDb.LegacyImportOptions.Encryption.get -> BraidDB.BraidEncryptionOptions?
+BraidDB.Legacy.SliccDb.LegacyImportOptions.Encryption.init -> void
+BraidDB.Legacy.SliccDb.LegacyImportOptions.LegacyImportOptions() -> void
+BraidDB.Legacy.SliccDb.LegacyImportOptions.MaxFileBytes.get -> long
+BraidDB.Legacy.SliccDb.LegacyImportOptions.MaxFileBytes.init -> void
+BraidDB.Legacy.SliccDb.LegacyImportOptions.MaxLabelsPerEntity.get -> int
+BraidDB.Legacy.SliccDb.LegacyImportOptions.MaxLabelsPerEntity.init -> void
+BraidDB.Legacy.SliccDb.LegacyImportOptions.MaxNodes.get -> int
+BraidDB.Legacy.SliccDb.LegacyImportOptions.MaxNodes.init -> void
+BraidDB.Legacy.SliccDb.LegacyImportOptions.MaxPropertiesPerEntity.get -> int
+BraidDB.Legacy.SliccDb.LegacyImportOptions.MaxPropertiesPerEntity.init -> void
+BraidDB.Legacy.SliccDb.LegacyImportOptions.MaxRelations.get -> int
+BraidDB.Legacy.SliccDb.LegacyImportOptions.MaxRelations.init -> void
+BraidDB.Legacy.SliccDb.LegacyImportOptions.MaxSchemaProperties.get -> int
+BraidDB.Legacy.SliccDb.LegacyImportOptions.MaxSchemaProperties.init -> void
+BraidDB.Legacy.SliccDb.LegacyImportOptions.MaxSchemas.get -> int
+BraidDB.Legacy.SliccDb.LegacyImportOptions.MaxSchemas.init -> void
+BraidDB.Legacy.SliccDb.LegacyImportOptions.MaxStringLength.get -> int
+BraidDB.Legacy.SliccDb.LegacyImportOptions.MaxStringLength.init -> void
+BraidDB.Legacy.SliccDb.LegacyImportOptions.OverwriteExisting.get -> bool
+BraidDB.Legacy.SliccDb.LegacyImportOptions.OverwriteExisting.init -> void
+BraidDB.Legacy.SliccDb.LegacyImportReport
+BraidDB.Legacy.SliccDb.LegacyImportReport.CanImport.get -> bool
+BraidDB.Legacy.SliccDb.LegacyImportReport.Counts.get -> BraidDB.Legacy.SliccDb.LegacyImportCounts?
+BraidDB.Legacy.SliccDb.LegacyImportReport.Counts.init -> void
+BraidDB.Legacy.SliccDb.LegacyImportReport.Fixture.get -> string!
+BraidDB.Legacy.SliccDb.LegacyImportReport.Fixture.init -> void
+BraidDB.Legacy.SliccDb.LegacyImportReport.Format.get -> string!
+BraidDB.Legacy.SliccDb.LegacyImportReport.Format.init -> void
+BraidDB.Legacy.SliccDb.LegacyImportReport.Issues.get -> System.Collections.Generic.IReadOnlyList<BraidDB.Legacy.SliccDb.LegacyImportIssue!>!
+BraidDB.Legacy.SliccDb.LegacyImportReport.Issues.init -> void
+BraidDB.Legacy.SliccDb.LegacyImportReport.LegacyImportReport() -> void
+BraidDB.Legacy.SliccDb.LegacyImportReport.MappingPreview.get -> BraidDB.Legacy.SliccDb.LegacyMappingPreview?
+BraidDB.Legacy.SliccDb.LegacyImportReport.MappingPreview.init -> void
+BraidDB.Legacy.SliccDb.LegacyImportReport.Status.get -> BraidDB.Legacy.SliccDb.LegacyImportStatus
+BraidDB.Legacy.SliccDb.LegacyImportReport.Status.init -> void
+BraidDB.Legacy.SliccDb.LegacyImportReport.ToJson() -> string!
+BraidDB.Legacy.SliccDb.LegacyImportReport.WriteJsonAsync(string! path, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+BraidDB.Legacy.SliccDb.LegacyImportResult
+BraidDB.Legacy.SliccDb.LegacyImportResult.BackupPath.get -> string?
+BraidDB.Legacy.SliccDb.LegacyImportResult.DestinationPath.get -> string!
+BraidDB.Legacy.SliccDb.LegacyImportResult.ImportedNodes.get -> int
+BraidDB.Legacy.SliccDb.LegacyImportResult.ImportedRelationships.get -> int
+BraidDB.Legacy.SliccDb.LegacyImportResult.Report.get -> BraidDB.Legacy.SliccDb.LegacyImportReport!
+BraidDB.Legacy.SliccDb.LegacyImportStatus
+BraidDB.Legacy.SliccDb.LegacyImportStatus.Blocked = 2 -> BraidDB.Legacy.SliccDb.LegacyImportStatus
+BraidDB.Legacy.SliccDb.LegacyImportStatus.Invalid = 3 -> BraidDB.Legacy.SliccDb.LegacyImportStatus
+BraidDB.Legacy.SliccDb.LegacyImportStatus.Ready = 0 -> BraidDB.Legacy.SliccDb.LegacyImportStatus
+BraidDB.Legacy.SliccDb.LegacyImportStatus.ReadyWithWarnings = 1 -> BraidDB.Legacy.SliccDb.LegacyImportStatus
+BraidDB.Legacy.SliccDb.LegacyImportTypeCount
+BraidDB.Legacy.SliccDb.LegacyImportTypeCount.<Clone>$() -> BraidDB.Legacy.SliccDb.LegacyImportTypeCount!
+BraidDB.Legacy.SliccDb.LegacyImportTypeCount.Count.get -> int
+BraidDB.Legacy.SliccDb.LegacyImportTypeCount.Count.init -> void
+BraidDB.Legacy.SliccDb.LegacyImportTypeCount.Deconstruct(out string! Type, out int Count) -> void
+BraidDB.Legacy.SliccDb.LegacyImportTypeCount.Equals(BraidDB.Legacy.SliccDb.LegacyImportTypeCount? other) -> bool
+BraidDB.Legacy.SliccDb.LegacyImportTypeCount.LegacyImportTypeCount(string! Type, int Count) -> void
+BraidDB.Legacy.SliccDb.LegacyImportTypeCount.Type.get -> string!
+BraidDB.Legacy.SliccDb.LegacyImportTypeCount.Type.init -> void
+BraidDB.Legacy.SliccDb.LegacyMappingPreview
+BraidDB.Legacy.SliccDb.LegacyMappingPreview.<Clone>$() -> BraidDB.Legacy.SliccDb.LegacyMappingPreview!
+BraidDB.Legacy.SliccDb.LegacyMappingPreview.Deconstruct(out System.Collections.Generic.IReadOnlyList<BraidDB.Legacy.SliccDb.LegacyImportTypeCount!>! NodeTypes, out System.Collections.Generic.IReadOnlyList<BraidDB.Legacy.SliccDb.LegacyImportTypeCount!>! RelationshipTypes) -> void
+BraidDB.Legacy.SliccDb.LegacyMappingPreview.Equals(BraidDB.Legacy.SliccDb.LegacyMappingPreview? other) -> bool
+BraidDB.Legacy.SliccDb.LegacyMappingPreview.LegacyMappingPreview(System.Collections.Generic.IReadOnlyList<BraidDB.Legacy.SliccDb.LegacyImportTypeCount!>! NodeTypes, System.Collections.Generic.IReadOnlyList<BraidDB.Legacy.SliccDb.LegacyImportTypeCount!>! RelationshipTypes) -> void
+BraidDB.Legacy.SliccDb.LegacyMappingPreview.NodeTypes.get -> System.Collections.Generic.IReadOnlyList<BraidDB.Legacy.SliccDb.LegacyImportTypeCount!>!
+BraidDB.Legacy.SliccDb.LegacyMappingPreview.NodeTypes.init -> void
+BraidDB.Legacy.SliccDb.LegacyMappingPreview.RelationshipTypes.get -> System.Collections.Generic.IReadOnlyList<BraidDB.Legacy.SliccDb.LegacyImportTypeCount!>!
+BraidDB.Legacy.SliccDb.LegacyMappingPreview.RelationshipTypes.init -> void
+BraidDB.Legacy.SliccDb.SliccDbImporter
+override BraidDB.Legacy.SliccDb.LegacyImportCounts.Equals(object? obj) -> bool
+override BraidDB.Legacy.SliccDb.LegacyImportCounts.GetHashCode() -> int
+override BraidDB.Legacy.SliccDb.LegacyImportCounts.ToString() -> string!
+override BraidDB.Legacy.SliccDb.LegacyImportIssue.Equals(object? obj) -> bool
+override BraidDB.Legacy.SliccDb.LegacyImportIssue.GetHashCode() -> int
+override BraidDB.Legacy.SliccDb.LegacyImportIssue.ToString() -> string!
+override BraidDB.Legacy.SliccDb.LegacyImportTypeCount.Equals(object? obj) -> bool
+override BraidDB.Legacy.SliccDb.LegacyImportTypeCount.GetHashCode() -> int
+override BraidDB.Legacy.SliccDb.LegacyImportTypeCount.ToString() -> string!
+override BraidDB.Legacy.SliccDb.LegacyMappingPreview.Equals(object? obj) -> bool
+override BraidDB.Legacy.SliccDb.LegacyMappingPreview.GetHashCode() -> int
+override BraidDB.Legacy.SliccDb.LegacyMappingPreview.ToString() -> string!
+static BraidDB.Legacy.SliccDb.LegacyImportCounts.operator !=(BraidDB.Legacy.SliccDb.LegacyImportCounts? left, BraidDB.Legacy.SliccDb.LegacyImportCounts? right) -> bool
+static BraidDB.Legacy.SliccDb.LegacyImportCounts.operator ==(BraidDB.Legacy.SliccDb.LegacyImportCounts? left, BraidDB.Legacy.SliccDb.LegacyImportCounts? right) -> bool
+static BraidDB.Legacy.SliccDb.LegacyImportIssue.operator !=(BraidDB.Legacy.SliccDb.LegacyImportIssue? left, BraidDB.Legacy.SliccDb.LegacyImportIssue? right) -> bool
+static BraidDB.Legacy.SliccDb.LegacyImportIssue.operator ==(BraidDB.Legacy.SliccDb.LegacyImportIssue? left, BraidDB.Legacy.SliccDb.LegacyImportIssue? right) -> bool
+static BraidDB.Legacy.SliccDb.LegacyImportTypeCount.operator !=(BraidDB.Legacy.SliccDb.LegacyImportTypeCount? left, BraidDB.Legacy.SliccDb.LegacyImportTypeCount? right) -> bool
+static BraidDB.Legacy.SliccDb.LegacyImportTypeCount.operator ==(BraidDB.Legacy.SliccDb.LegacyImportTypeCount? left, BraidDB.Legacy.SliccDb.LegacyImportTypeCount? right) -> bool
+static BraidDB.Legacy.SliccDb.LegacyMappingPreview.operator !=(BraidDB.Legacy.SliccDb.LegacyMappingPreview? left, BraidDB.Legacy.SliccDb.LegacyMappingPreview? right) -> bool
+static BraidDB.Legacy.SliccDb.LegacyMappingPreview.operator ==(BraidDB.Legacy.SliccDb.LegacyMappingPreview? left, BraidDB.Legacy.SliccDb.LegacyMappingPreview? right) -> bool
+static BraidDB.Legacy.SliccDb.SliccDbImporter.ImportAsync(string! sourcePath, string! destinationPath, BraidDB.Legacy.SliccDb.LegacyImportOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<BraidDB.Legacy.SliccDb.LegacyImportResult!>
+static BraidDB.Legacy.SliccDb.SliccDbImporter.InspectAsync(string! sourcePath, BraidDB.Legacy.SliccDb.LegacyImportOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<BraidDB.Legacy.SliccDb.LegacyImportReport!>

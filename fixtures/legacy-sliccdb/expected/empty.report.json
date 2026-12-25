@@ -1,0 +1,15 @@
+{
+  "fixture": "empty.sliccdb",
+  "format": "legacy-sliccdb",
+  "status": "ready",
+  "counts": {
+    "nodes": 0,
+    "relations": 0,
+    "schemas": 0
+  },
+  "issues": [],
+  "mappingPreview": {
+    "nodeTypes": [],
+    "relationshipTypes": []
+  }
+}

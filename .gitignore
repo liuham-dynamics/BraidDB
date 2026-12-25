@@ -1,0 +1,21 @@
+# Build artifacts
+bin/
+obj/
+artifacts/
+TestResults/
+*.binlog
+*.trx
+*.nupkg
+*.snupkg
+
+# IDE / user
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Local benchmark/run outputs
+results/
+bench/.artifacts/
+tools/.artifacts/

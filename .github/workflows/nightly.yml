@@ -1,0 +1,36 @@
+name: Nightly soak and extended fuzz
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  nightly:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup .NET SDKs/runtimes
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            10.0.x
+            11.0.x
+      - name: Restore/build
+        run: |
+          dotnet restore BraidDB.slnx --locked-mode
+          dotnet build BraidDB.slnx -c Release --no-restore
+      - name: Extended fuzz campaigns
+        run: |
+          dotnet run --project tools/fuzz/StorageFuzz/StorageFuzz.csproj -c Release -- fixtures/storage-fuzz 50000
+          dotnet run --project tools/fuzz/QueryFuzz/QueryFuzz.csproj -c Release -- 25000
+          dotnet run --project tools/fuzz/LegacyImportFuzz/LegacyImportFuzz.csproj -c Release -- 10000
+      - name: Process-kill and W6 soak
+        run: |
+          dotnet run --project tools/faults/ProcessKillMatrix/ProcessKillMatrix.csproj -c Release -- 100
+          dotnet run --project tools/bench/W6MemoryBench/W6MemoryBench.csproj -c Release -- --budget-mb 0.5 --nodes 1200 --value-bytes 1000 --updates 20
+      - name: Full tests (net10 + net11)
+        run: dotnet test BraidDB.slnx -c Release --no-build
