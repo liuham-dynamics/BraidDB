@@ -22,7 +22,8 @@ New to BraidDB? Start with the [Quickstart](quickstart.md).
 |---|---|
 | [File Format v1](file-format-v1.md) | `BRAID` header/manifest/snapshot/WAL layout, encrypted minor-1 variant, recovery/checkpoint, backup/restore, limits, compatibility |
 | [Versioning and Support Policy](versioning-and-support.md) | SemVer, format versioning (v1 snapshot + v2 paged + encrypted variants), platform/support expectations |
-| [Release Notes v1.0.0](release-notes-v1.0.0.md) | Features, verification scope, limitations, legacy migration |
+| [Release Notes v1.0.1](release-notes-v1.0.1.md) | Package rebuild with encryption included, upgrade notes, verification |
+| [Release Notes v1.0.0](release-notes-v1.0.0.md) | Initial release features, verification scope, limitations, legacy migration |
 | [Conformance Matrix](../conformance/matrix.yaml) / [Report](../conformance/report.md) | Optional text surface subset, decisions, deviations, and test traceability |
 | [Security Policy](../SECURITY.md) | Security model, reporting, dependency handling, encryption limits |
 | [Contributing Guide](../CONTRIBUTING.md) | Build/test workflow, code/API standards, PR checklist |

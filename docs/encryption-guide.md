@@ -9,7 +9,7 @@
 
 ## 0. Prerequisites
 
-Reference the `BraidDB` package (see [Quickstart section 1](quickstart.md#1-prerequisites-and-reference-the-packages) for NuGet or project-reference setup). The v1 example below also uses `BraidDB.Query` for its `CREATE` statement; add that optional package or replace the query with your POCO model and `IWriteSession` calls if you only reference `BraidDB`. Paged examples use the `BraidDB.Paged` namespace included in `BraidDB`. The CLI examples require the `BraidDB.Cli` tool (install as a dotnet tool or run from source as described in the [CLI reference](cli-reference.md#installing-and-running)).
+Reference the `BraidDB` package, version `1.0.1` or later in the 1.0.x line (see [Quickstart section 1](quickstart.md#1-prerequisites-and-reference-the-packages) for NuGet or project-reference setup). The optional at-rest encryption API is included in the `BraidDB` 1.0.1 package. The v1 example below also uses `BraidDB.Query` for its `CREATE` statement; add that optional package or replace the query with your POCO model and `IWriteSession` calls if you only reference `BraidDB`. Paged examples use the `BraidDB.Paged` namespace included in `BraidDB`. The CLI examples require the `BraidDB.Cli` tool (install as a dotnet tool or run from source as described in the [CLI reference](cli-reference.md#installing-and-running)).
 
 ## 1. Is encryption required?
 
@@ -176,7 +176,7 @@ braid create keyed.braid --key-file key.bin
 
 ### CLI examples in this guide assume `braid` is on `PATH`
 
-Install the packed tool into a local directory (`dotnet tool install BraidDB.Cli --version 1.0.0 --tool-path .\tools\braid ...`) or run from source with `dotnet run --project src\BraidDB.Cli\BraidDB.Cli.csproj -c Release -- <command>`; see [CLI Reference](cli-reference.md#installing-and-running). Pass `--passphrase-file`, `--passphrase-env`, or `--key-file` on every command that opens an encrypted database or backup.
+Install the packed tool into a local directory (`dotnet tool install BraidDB.Cli --version 1.0.1 --tool-path .\tools\braid ...`) or run from source with `dotnet run --project src\BraidDB.Cli\BraidDB.Cli.csproj -c Release -- <command>`; see [CLI Reference](cli-reference.md#installing-and-running). Pass `--passphrase-file`, `--passphrase-env`, or `--key-file` on every command that opens an encrypted database or backup.
 
 ## 7. Studio
 

@@ -1,6 +1,6 @@
 # BraidDB Quickstart
 
-> **BraidDB 1.0.0 documentation.** This quickstart covers the default persistent `.braid` API (`BraidDatabase`), optional text queries (`BraidDB.Query`), optional paged storage (`BraidDB.Paged`), and optional at-rest encryption (`BraidEncryptionOptions`). See the [Encryption Guide](encryption-guide.md), [Paged Storage](paged-storage.md), [CLI Reference](cli-reference.md), and [SliccDB Migration Guide](migration-sliccdb.md) for the other surfaces.
+> **BraidDB 1.0.1 documentation.** This quickstart covers the default persistent `.braid` API (`BraidDatabase`), optional text queries (`BraidDB.Query`), optional paged storage (`BraidDB.Paged`), and optional at-rest encryption (`BraidEncryptionOptions`). See the [Encryption Guide](encryption-guide.md), [Paged Storage](paged-storage.md), [CLI Reference](cli-reference.md), and [SliccDB Migration Guide](migration-sliccdb.md) for the other surfaces.
 >
 > The optional text surface is a **Cypher-compatible, GQL-aligned subset**; no GQL/SQL-PGQ certification is claimed (see [conformance matrix](../conformance/matrix.yaml) and [report](../conformance/report.md)).
 
@@ -11,15 +11,15 @@
 - **Recommended for POCO mapping classes/records:** `BraidDB.Mapping.Generator` (Roslyn incremental generator, build-time only, MIT). Not needed if you only use `GraphModelBuilder` manually or untyped text queries.
 - **Optional packages:** `BraidDB.Query` (text surface), `BraidDB.Cli` (`braid` dotnet tool), `BraidDB.Legacy.SliccDb` (one-way `.sliccdb`/`.siccdb` importer).
 
-For a new console project using the `1.0.0` NuGet packages:
+For a new console project using the `1.0.1` NuGet packages:
 
 ```powershell
 dotnet new console -n MyGraphApp
 cd MyGraphApp
-dotnet add package BraidDB --version 1.0.0
-dotnet add package BraidDB.Mapping.Generator --version 1.0.0
+dotnet add package BraidDB --version 1.0.1
+dotnet add package BraidDB.Mapping.Generator --version 1.0.1
 # Optional text query package used in section 5:
-dotnet add package BraidDB.Query --version 1.0.0
+dotnet add package BraidDB.Query --version 1.0.1
 ```
 
 The equivalent project file is:
@@ -35,9 +35,9 @@ The equivalent project file is:
     <LangVersion>14.0</LangVersion>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="BraidDB" Version="1.0.0" />
-    <PackageReference Include="BraidDB.Mapping.Generator" Version="1.0.0" PrivateAssets="all" />
-    <!-- Optional: <PackageReference Include="BraidDB.Query" Version="1.0.0" /> -->
+    <PackageReference Include="BraidDB" Version="1.0.1" />
+    <PackageReference Include="BraidDB.Mapping.Generator" Version="1.0.1" PrivateAssets="all" />
+    <!-- Optional: <PackageReference Include="BraidDB.Query" Version="1.0.1" /> -->
   </ItemGroup>
 </Project>
 ```
@@ -212,7 +212,7 @@ Paged databases accept the same options on `PagedGraphOptions.Encryption` and `P
 - [SliccDB Migration Guide](migration-sliccdb.md) - one-way `.sliccdb`/`.siccdb` import.
 - [Indexes and Constraints](indexes-and-constraints.md) - index/constraint/model lifecycle behavior.
 - [Sample project](../samples/BraidDB.Sample/README.md) - complete compiled POCO/fluent/AOT example.
-- [Release notes](release-notes-v1.0.0.md) and [documentation index](README.md) - feature/verification summary and known limitations.
+- [Release notes](release-notes-v1.0.1.md) and [documentation index](README.md) - feature/verification summary, packaging updates, and known limitations.
 
 ## What is guaranteed at implementation
 

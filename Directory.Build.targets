@@ -7,7 +7,7 @@
     <IncludeSymbols Condition="'$(IncludeSymbols)' == ''">true</IncludeSymbols>
     <SymbolPackageFormat Condition="'$(SymbolPackageFormat)' == ''">snupkg</SymbolPackageFormat>
     <PackageTags>graph-database;embedded;cypher;gql;poco;dotnet</PackageTags>
-    <PackageReleaseNotes>BraidDB 1.0.0: POCO-first embedded graph database with typed fluent API, durable .braid storage, optional BraidDB.Query text surface, BraidDB.Paged storage, optional at-rest encryption, braid CLI, and legacy SliccDb importer. See the package README and release notes for details.</PackageReleaseNotes>
+    <PackageReleaseNotes>BraidDB 1.0.1: rebuilt release packages that include the optional at-rest encryption APIs (BraidEncryptionOptions, IBraidKeyProvider, BraidCryptoException) for v1/v2 storage, backups, and re-encryption, along with the POCO-first API, durable .braid storage, BraidDB.Query, BraidDB.Paged, braid CLI, and legacy SliccDb importer. See the package README and release notes for details.</PackageReleaseNotes>
   </PropertyGroup>
 
   <ItemGroup Condition="'$(IsPackable)' == 'true'">

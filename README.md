@@ -20,11 +20,11 @@ BraidDB embeds a property graph in your .NET application using one `.braid` data
 | **`BraidDB.Legacy.SliccDb`** | One-way bounded importer for legacy `.sliccdb`/`.siccdb` snapshots. |
 
 ```powershell
-dotnet add package BraidDB --version 1.0.0
-dotnet add package BraidDB.Mapping.Generator --version 1.0.0
+dotnet add package BraidDB --version 1.0.1
+dotnet add package BraidDB.Mapping.Generator --version 1.0.1
 # Optional:
-dotnet add package BraidDB.Query --version 1.0.0
-dotnet tool install --global BraidDB.Cli --version 1.0.0
+dotnet add package BraidDB.Query --version 1.0.1
+dotnet tool install --global BraidDB.Cli --version 1.0.1
 ```
 
 ## Quick start

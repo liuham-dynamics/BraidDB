@@ -15,7 +15,7 @@
     <DevelopmentDependency>true</DevelopmentDependency>
     <Description>Compile-time POCO mapping generator for BraidDB (build-time only; no runtime dependency).</Description>
     <PackageId>BraidDB.Mapping.Generator</PackageId>
-    <VersionPrefix>1.0.0</VersionPrefix>
+    <VersionPrefix>1.0.1</VersionPrefix>
     <IsPackable>true</IsPackable>
   </PropertyGroup>
 

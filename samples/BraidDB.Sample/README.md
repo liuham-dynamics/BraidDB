@@ -43,7 +43,7 @@ Expected output is the same success line as the JIT run. Publish completes witho
 
 ## Notes
 
-- `PublishAot` is enabled in the sample project; the generator project reference is an analyzer only (`OutputItemType="Analyzer" ReferenceOutputAssembly="false"`) and removes publish/AOT global properties so it remains a `netstandard2.0` build-time component. For package-based consumers, add `<PackageReference Include="BraidDB.Mapping.Generator" Version="1.0.0" PrivateAssets="all" />` alongside `BraidDB`.
-- In this repository the sample uses project references (`../../src/BraidDB/BraidDB.csproj` and the generator project). Outside the repository, reference the `BraidDB` and `BraidDB.Mapping.Generator` `1.0.0` NuGet packages as shown in the [Quickstart](../../docs/quickstart.md#1-prerequisites-and-reference-the-packages).
+- `PublishAot` is enabled in the sample project; the generator project reference is an analyzer only (`OutputItemType="Analyzer" ReferenceOutputAssembly="false"`) and removes publish/AOT global properties so it remains a `netstandard2.0` build-time component. For package-based consumers, add `<PackageReference Include="BraidDB.Mapping.Generator" Version="1.0.1" PrivateAssets="all" />` alongside `BraidDB`.
+- In this repository the sample uses project references (`../../src/BraidDB/BraidDB.csproj` and the generator project). Outside the repository, reference the `BraidDB` and `BraidDB.Mapping.Generator` `1.0.1` NuGet packages as shown in the [Quickstart](../../docs/quickstart.md#1-prerequisites-and-reference-the-packages).
 - A RID-specific publish restore records the RID in referenced `packages.lock.json` files. After an AOT publish in this repository, restore RID-neutral locks with `dotnet restore BraidDB.slnx --force-evaluate` and verify `dotnet restore BraidDB.slnx --locked-mode` (or run the publish from a separate copy).
 - The sample targets `net10.0;net11.0` (tests sample multi-targeting). Core library target is `net10.0`.

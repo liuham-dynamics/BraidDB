@@ -7,7 +7,7 @@
 
 ## Prerequisites
 
-- **CLI:** install/run `braid` as described in the [CLI reference](cli-reference.md#installing-and-running) (the tool bundles the importer; `BraidDB.Cli` 1.0.0).
+- **CLI:** install/run `braid` as described in the [CLI reference](cli-reference.md#installing-and-running) (the tool bundles the importer; `BraidDB.Cli` 1.0.1).
 - **Code API:** reference `BraidDB.Legacy.SliccDb` (and `BraidDB`, which it depends on) from NuGet or project references; `SliccDbImporter` is in namespace `BraidDB.Legacy.SliccDb`.
 - Add `BraidDB.Query` only if you plan to query the resulting untyped database with text queries.
 
@@ -77,4 +77,4 @@ Additional tests import `rich-valid` and query the resulting untyped database th
 
 ## Legacy SliccDB line
 
-SliccDB 0.1.2 remains the final security-patch line for the legacy package (`netstandard2.0`, `MessagePack 2.5.307`). New development targets BraidDB; the one-way importer is included in the `BraidDB.Legacy.SliccDb` 1.0.0 package and bundled in `BraidDB.Cli`.
+SliccDB 0.1.2 remains the final security-patch line for the legacy package (`netstandard2.0`, `MessagePack 2.5.307`). New development targets BraidDB; the one-way importer is included in the `BraidDB.Legacy.SliccDb` 1.0.1 package and bundled in `BraidDB.Cli`.

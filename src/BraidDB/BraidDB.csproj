@@ -11,7 +11,7 @@
     <EnableAotAnalyzer>true</EnableAotAnalyzer>
     <Description>BraidDB core — a POCO-first, SQLite-class embedded graph database for .NET.</Description>
     <PackageId>BraidDB</PackageId>
-    <VersionPrefix>1.0.0</VersionPrefix>
+    <VersionPrefix>1.0.1</VersionPrefix>
     <IsPackable>true</IsPackable>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
   </PropertyGroup>

@@ -5,18 +5,18 @@
 | **Package** | `BraidDB.Cli` (dotnet tool command `braid`; NuGet ID `braid` already exists) |
 | **Target** | `net10.0` |
 | **Dependencies** | Bundled tool assets: `BraidDB`, `BraidDB.Query`, `BraidDB.Legacy.SliccDb`, `System.CommandLine 3.0.1` (all MIT) |
-| **Status** | Implemented in BraidDB 1.0.0; covered by CLI integration tests on net10/net11 test hosts; packed as an installable dotnet tool (`PackAsTool`, command `braid`) |
+| **Status** | Implemented in BraidDB 1.0.x (current package 1.0.1); covered by CLI integration tests on net10/net11 test hosts; packed as an installable dotnet tool (`PackAsTool`, command `braid`) |
 
 ## Installing and running
 
 Install the dotnet tool globally (or into a local tool directory):
 
 ```powershell
-dotnet tool install --global BraidDB.Cli --version 1.0.0
+dotnet tool install --global BraidDB.Cli --version 1.0.1
 braid --help
 
 # Or install into a local tool directory (the Windows shim is braid.exe; Linux/macOS is braid):
-dotnet tool install BraidDB.Cli --version 1.0.0 --tool-path .\tools\braid
+dotnet tool install BraidDB.Cli --version 1.0.1 --tool-path .\tools\braid
 .\tools\braid\braid.exe --help
 
 # Or run directly from a source checkout without installing:

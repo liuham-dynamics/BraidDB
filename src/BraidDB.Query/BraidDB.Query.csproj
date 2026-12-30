@@ -7,7 +7,7 @@
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <Description>Optional GQL-aligned, Cypher-compatible text query surface for BraidDB.</Description>
     <PackageId>BraidDB.Query</PackageId>
-    <VersionPrefix>1.0.0</VersionPrefix>
+    <VersionPrefix>1.0.1</VersionPrefix>
     <IsPackable>true</IsPackable>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <NoWarn>$(NoWarn);CA1068;CA1510;CA1710;CA1822;CA1859</NoWarn>

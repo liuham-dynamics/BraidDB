@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Effective for BraidDB 1.0.0 |
+| **Status** | Effective for BraidDB 1.0.x (current release 1.0.1) |
 | **Date** | 25 December 2026 |
 | **Related** | [`file-format-v1.md`](file-format-v1.md), [`paged-storage.md`](paged-storage.md), [`encryption-guide.md`](encryption-guide.md), [`SECURITY.md`](../SECURITY.md) |
 
@@ -11,7 +11,7 @@
 - BraidDB packages follow **Semantic Versioning 2.0** (`MAJOR.MINOR.PATCH`, optional prerelease suffix for previews).
 - **From v1.0:** additive public API and behavior-preserving fixes in minor/patch releases; breaking public API changes require a new major version and a migration guide. Public API is tracked by `PublicAPI.Shipped.txt` / `PublicAPI.Unshipped.txt`.
 - Package IDs: `BraidDB` (core), `BraidDB.Query`, `BraidDB.Mapping.Generator`, `BraidDB.Cli`, and `BraidDB.Legacy.SliccDb`. The CLI command is `braid`; the tool package is `BraidDB.Cli` because the NuGet ID `braid` is already taken.
-- All five packages are released as version `1.0.0`.
+- All five packages are released as version `1.0.1`.
 
 ## 2. File format versioning
 
@@ -28,9 +28,9 @@
 | Item | Policy |
 |---|---|
 | **.NET** | Core `net10.0` floor; runs on .NET 10 and .NET 11. Optional `net11.0` target only for measured benefits; never required for v1.0 capability. |
-| **OS/architecture** | Windows x64 and Linux x64 are tested for 1.0.0. macOS and arm64 are not verified/claimed. Other platforms only as explicitly documented. |
+| **OS/architecture** | Windows x64 and Linux x64 are tested for 1.0.x. macOS and arm64 are not verified/claimed. Other platforms only as explicitly documented. |
 | **Storage** | Durable v1 and paged v2 modes require a writable local filesystem with OS advisory locks and flush semantics. Network filesystems and folder-sync directories are unsupported. Browser/WASM is in-memory only (if offered); mobile is not release-gating for 1.0. |
-| **Runtime dependency** | Core runtime closure is MIT-only (BCL + `System.IO.Hashing` 11.0.1 for 1.0.0). Encryption uses BCL cryptography only. |
+| **Runtime dependency** | Core runtime closure is MIT-only (BCL + `System.IO.Hashing` 11.0.1 for 1.0.1). Encryption uses BCL cryptography only. |
 
 ## 4. Support and servicing
 
@@ -48,4 +48,4 @@
 ## 6. Claims and conformance
 
 - “Cypher-compatible, GQL-aligned subset; see conformance matrix” is the allowed description of the optional text surface. “GQL certified”, “SQL/PGQ compliant”, and “full Cypher” are not claimed.
-- Performance claims must reference published benchmark hardware/workloads and methodology; “LadybugDB-class” performance is not claimed for 1.0.0.
+- Performance claims must reference published benchmark hardware/workloads and methodology; “LadybugDB-class” performance is not claimed for 1.0.x.

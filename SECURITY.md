@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | BraidDB 1.0.0 security model and local review complete; no independent external audit is claimed |
+| **Status** | BraidDB 1.0.x security model and local review complete; no independent external audit is claimed |
 | **Date** | 25 December 2026 |
 | **Related** | [`docs/encryption-guide.md`](docs/encryption-guide.md), [`docs/file-format-v1.md`](docs/file-format-v1.md), [`docs/versioning-and-support.md`](docs/versioning-and-support.md) |
 
@@ -28,7 +28,7 @@
 - **At rest (optional):** opt-in `BraidEncryptionOptions` encrypts v1 snapshots/WAL/backups and v2 paged pages/WAL/backups with AES-256-GCM, per-file fresh 256-bit DEKs, PBKDF2-HMAC-SHA256 passphrase or caller-supplied key/provider, deterministic domain/id nonces, and AAD/keyed-MAC bound headers/manifests. Unencrypted storage remains the default. Key/passphrase loss is unrecoverable; there is no backdoor, no TLS/network authentication/RBAC, no FIPS 140 claim, and best-effort key zeroization only. Whole-file rollback to an older valid encrypted copy requires an external anchor to detect; use OS ACLs/full-disk encryption where protection against a live authorized process is needed. See [`docs/encryption-guide.md`](docs/encryption-guide.md).
 - **Query and text surface:** parameter binding only, strict resource limits/timeouts/cancellation, no dynamic code/procedure execution, no typeless deserialization. Default variable-length expansion is bounded and edge-unique.
 - **Telemetry/privacy:** no telemetry is sent anywhere by default; passive BCL `Meter`/`EventSource` emit only to attached listeners; errors/diagnostics avoid raw property values and secrets by default.
-- **Supply chain:** latest stable MIT packages for core; MIT-only core runtime dependency closure; no previews in shipping packages; exact pins + lock files; CI vulnerability audit; SBOM for release 1.0.0.
+- **Supply chain:** latest stable MIT packages for core; MIT-only core runtime dependency closure; no previews in shipping packages; exact pins + lock files; CI vulnerability audit; SBOM for release 1.0.0 applies to the 1.0.1 package rebuild (same dependency set).
 
 ## Dependency and disclosure handling
 
